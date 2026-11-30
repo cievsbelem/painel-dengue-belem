@@ -440,15 +440,30 @@ if (file.exists(caminho_hist)) {
   cat(paste0("   Backup de segurança criado: ", caminho_bak, "\n"))
 }
 
-# Consolidação com substituição dos anos atualizados
+# Consolidação inteligente com proteção de séries históricas
 df_novos_juntos <- bind_rows(lista_dados_padronizados)
-anos_atualizados <- sort(unique(df_novos_juntos$ANO_NOTIF))
+anos_novos <- sort(unique(df_novos_juntos$ANO_NOTIF))
 
-cat(paste0("   Ano(s) afetado(s) pela atualização: ", paste(anos_atualizados, collapse = ", "), "\n"))
+cat(paste0("   Ano(s) identificado(s) nos novos arquivos: ", paste(anos_novos, collapse = ", "), "\n"))
+
+# Identifica quais anos devem ter sua base integralmente substituída:
+# Um ano só é substituído se os novos dados trouxerem uma carga expressiva ou se for o ano mais recente.
+# Se os novos dados tiverem apenas casos residuais de virada de ano (ex: <= 100 casos enquanto o histórico tem milhares),
+# NÃO substitui o ano inteiro; preserva o histórico e apenas mescla os novos registros e desduplica!
+anos_a_substituir <- c()
+for (ano_i in anos_novos) {
+  n_novos <- sum(df_novos_juntos$ANO_NOTIF == ano_i, na.rm = TRUE)
+  n_antigos <- sum(df_historico_antigo$ANO_NOTIF == ano_i, na.rm = TRUE)
+  if (n_antigos == 0 || n_novos >= (n_antigos * 0.5) || ano_i == max(anos_novos)) {
+    anos_a_substituir <- c(anos_a_substituir, ano_i)
+  } else {
+    cat(paste0("   [PROTEÇÃO HISTÓRICA] Ano ", ano_i, " possui ", n_antigos, " casos no histórico e apenas ", n_novos, " nos novos dados. Base histórica preservada e registros novos mesclados.\n"))
+  }
+}
 
 if (nrow(df_historico_antigo) > 0) {
-  df_preservado <- df_historico_antigo %>% filter(!ANO_NOTIF %in% anos_atualizados)
-  df_consolidado <- bind_rows(df_preservado, df_novos_juntos)
+  df_preservado <- df_historico_antigo %>% filter(!ANO_NOTIF %in% anos_a_substituir)
+  df_consolidado <- bind_rows(df_novos_juntos, df_preservado)
 } else {
   df_consolidado <- df_novos_juntos
 }
