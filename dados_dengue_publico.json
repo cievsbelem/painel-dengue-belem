@@ -3,38 +3,38 @@
     "municipio": "Belém - PA",
     "secretaria": "Secretaria Municipal de Saúde (SESMA)",
     "setor": "Centro de Informações Estratégicas em Vigilância em Saúde (CIEVS)",
-    "data_atualizacao": "21/11/2026 16:19",
+    "data_atualizacao": "30/11/2026 09:44",
     "ano_vigente": 2026,
-    "max_semana_vigente": 44,
-    "total_notificacoes": 27660,
+    "max_semana_vigente": 47,
+    "total_notificacoes": 24682,
     "populacao_referencia": 1303403,
     "serie_historica": "2014–2026"
   },
   "anos_disponiveis": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014],
   "kpis": {
     "2026": {
-      "notificados": 3256,
-      "confirmados": 1328,
-      "descartados": 1507,
-      "investigacao": 149,
-      "inconclusivos": 272,
-      "provaveis": 1749,
+      "notificados": 3415,
+      "confirmados": 1410,
+      "descartados": 1635,
+      "investigacao": 70,
+      "inconclusivos": 300,
+      "provaveis": 1780,
       "obitos": 4,
-      "incidencia": 101.9,
-      "incidencia_prov": 134.2,
-      "letalidade": 0.3
+      "incidencia": 108.2,
+      "incidencia_prov": 136.6,
+      "letalidade": 0.28
     },
     "2025": {
-      "notificados": 3159,
-      "confirmados": 1053,
-      "descartados": 1974,
-      "investigacao": 17,
-      "inconclusivos": 115,
-      "provaveis": 1185,
-      "obitos": 3,
-      "incidencia": 80.8,
-      "incidencia_prov": 90.9,
-      "letalidade": 0.28
+      "notificados": 22,
+      "confirmados": 7,
+      "descartados": 14,
+      "investigacao": 0,
+      "inconclusivos": 1,
+      "provaveis": 8,
+      "obitos": 0,
+      "incidencia": 0.5,
+      "incidencia_prov": 0.6,
+      "letalidade": 0
     },
     "2024": {
       "notificados": 6619,
@@ -169,32 +169,32 @@
       "letalidade": 0
     },
     "TODOS": {
-      "notificados": 27660,
-      "confirmados": 9494,
-      "descartados": 16270,
-      "investigacao": 186,
-      "inconclusivos": 1710,
-      "provaveis": 11390,
-      "obitos": 16,
-      "incidencia": 728.4,
-      "incidencia_prov": 873.9,
-      "letalidade": 0.17
+      "notificados": 24682,
+      "confirmados": 8530,
+      "descartados": 14438,
+      "investigacao": 90,
+      "inconclusivos": 1624,
+      "provaveis": 10244,
+      "obitos": 13,
+      "incidencia": 654.4,
+      "incidencia_prov": 785.9,
+      "letalidade": 0.15
     }
   },
   "serie_semanal": {
     "2026": [
       {
         "semana": 1,
-        "notificados": 72,
+        "notificados": 73,
         "confirmados": 17,
-        "descartados": 51,
+        "descartados": 52,
         "investigacao": 0
       },
       {
         "semana": 2,
-        "notificados": 64,
+        "notificados": 65,
         "confirmados": 23,
-        "descartados": 35,
+        "descartados": 36,
         "investigacao": 0
       },
       {
@@ -206,105 +206,105 @@
       },
       {
         "semana": 4,
-        "notificados": 96,
-        "confirmados": 36,
-        "descartados": 56,
+        "notificados": 104,
+        "confirmados": 38,
+        "descartados": 62,
         "investigacao": 0
       },
       {
         "semana": 5,
         "notificados": 88,
         "confirmados": 37,
-        "descartados": 42,
+        "descartados": 43,
         "investigacao": 0
       },
       {
         "semana": 6,
         "notificados": 83,
-        "confirmados": 27,
-        "descartados": 47,
+        "confirmados": 28,
+        "descartados": 49,
         "investigacao": 0
       },
       {
         "semana": 7,
-        "notificados": 98,
-        "confirmados": 24,
-        "descartados": 63,
+        "notificados": 97,
+        "confirmados": 25,
+        "descartados": 64,
         "investigacao": 0
       },
       {
         "semana": 8,
-        "notificados": 110,
+        "notificados": 111,
+        "confirmados": 45,
+        "descartados": 60,
+        "investigacao": 0
+      },
+      {
+        "semana": 9,
+        "notificados": 116,
+        "confirmados": 69,
+        "descartados": 41,
+        "investigacao": 0
+      },
+      {
+        "semana": 10,
+        "notificados": 115,
         "confirmados": 46,
         "descartados": 58,
         "investigacao": 0
       },
       {
-        "semana": 9,
-        "notificados": 113,
-        "confirmados": 66,
-        "descartados": 40,
-        "investigacao": 0
-      },
-      {
-        "semana": 10,
-        "notificados": 117,
-        "confirmados": 46,
-        "descartados": 59,
-        "investigacao": 0
-      },
-      {
         "semana": 11,
-        "notificados": 118,
-        "confirmados": 48,
-        "descartados": 56,
+        "notificados": 119,
+        "confirmados": 49,
+        "descartados": 57,
         "investigacao": 0
       },
       {
         "semana": 12,
-        "notificados": 136,
-        "confirmados": 67,
+        "notificados": 133,
+        "confirmados": 64,
         "descartados": 59,
         "investigacao": 0
       },
       {
         "semana": 13,
-        "notificados": 72,
-        "confirmados": 31,
+        "notificados": 73,
+        "confirmados": 32,
         "descartados": 33,
         "investigacao": 0
       },
       {
         "semana": 14,
-        "notificados": 97,
+        "notificados": 96,
         "confirmados": 52,
-        "descartados": 35,
+        "descartados": 34,
         "investigacao": 0
       },
       {
         "semana": 15,
-        "notificados": 135,
+        "notificados": 136,
         "confirmados": 67,
-        "descartados": 61,
+        "descartados": 62,
         "investigacao": 0
       },
       {
         "semana": 16,
-        "notificados": 107,
+        "notificados": 108,
         "confirmados": 47,
-        "descartados": 53,
+        "descartados": 56,
         "investigacao": 0
       },
       {
         "semana": 17,
         "notificados": 114,
-        "confirmados": 48,
-        "descartados": 57,
+        "confirmados": 47,
+        "descartados": 59,
         "investigacao": 0
       },
       {
         "semana": 18,
-        "notificados": 110,
+        "notificados": 109,
         "confirmados": 57,
         "descartados": 46,
         "investigacao": 0
@@ -313,61 +313,61 @@
         "semana": 19,
         "notificados": 96,
         "confirmados": 45,
-        "descartados": 37,
+        "descartados": 40,
         "investigacao": 0
       },
       {
         "semana": 20,
-        "notificados": 135,
-        "confirmados": 62,
-        "descartados": 56,
+        "notificados": 136,
+        "confirmados": 63,
+        "descartados": 58,
         "investigacao": 0
       },
       {
         "semana": 21,
-        "notificados": 81,
+        "notificados": 80,
         "confirmados": 38,
         "descartados": 33,
         "investigacao": 0
       },
       {
         "semana": 22,
-        "notificados": 77,
-        "confirmados": 40,
+        "notificados": 78,
+        "confirmados": 43,
         "descartados": 29,
         "investigacao": 1
       },
       {
         "semana": 23,
         "notificados": 96,
-        "confirmados": 54,
-        "descartados": 32,
+        "confirmados": 53,
+        "descartados": 33,
         "investigacao": 0
       },
       {
         "semana": 24,
-        "notificados": 71,
-        "confirmados": 25,
-        "descartados": 37,
+        "notificados": 73,
+        "confirmados": 26,
+        "descartados": 38,
         "investigacao": 0
       },
       {
         "semana": 25,
         "notificados": 81,
-        "confirmados": 40,
-        "descartados": 34,
+        "confirmados": 39,
+        "descartados": 35,
         "investigacao": 0
       },
       {
         "semana": 26,
-        "notificados": 74,
+        "notificados": 75,
         "confirmados": 30,
-        "descartados": 36,
+        "descartados": 39,
         "investigacao": 0
       },
       {
         "semana": 27,
-        "notificados": 75,
+        "notificados": 74,
         "confirmados": 31,
         "descartados": 36,
         "investigacao": 0
@@ -381,487 +381,144 @@
       },
       {
         "semana": 29,
-        "notificados": 63,
-        "confirmados": 28,
-        "descartados": 26,
-        "investigacao": 7
+        "notificados": 65,
+        "confirmados": 30,
+        "descartados": 30,
+        "investigacao": 0
       },
       {
         "semana": 30,
-        "notificados": 54,
+        "notificados": 55,
         "confirmados": 21,
-        "descartados": 26,
-        "investigacao": 3
-      },
-      {
-        "semana": 31,
-        "notificados": 56,
-        "confirmados": 19,
-        "descartados": 29,
-        "investigacao": 7
-      },
-      {
-        "semana": 32,
-        "notificados": 72,
-        "confirmados": 29,
-        "descartados": 33,
-        "investigacao": 6
-      },
-      {
-        "semana": 33,
-        "notificados": 51,
-        "confirmados": 15,
-        "descartados": 21,
-        "investigacao": 13
-      },
-      {
-        "semana": 34,
-        "notificados": 55,
-        "confirmados": 15,
-        "descartados": 17,
-        "investigacao": 15
-      },
-      {
-        "semana": 35,
-        "notificados": 55,
-        "confirmados": 12,
-        "descartados": 22,
-        "investigacao": 14
-      },
-      {
-        "semana": 36,
-        "notificados": 29,
-        "confirmados": 11,
-        "descartados": 7,
-        "investigacao": 11
-      },
-      {
-        "semana": 37,
-        "notificados": 46,
-        "confirmados": 15,
-        "descartados": 20,
-        "investigacao": 11
-      },
-      {
-        "semana": 38,
-        "notificados": 34,
-        "confirmados": 5,
-        "descartados": 15,
-        "investigacao": 14
-      },
-      {
-        "semana": 39,
-        "notificados": 16,
-        "confirmados": 6,
-        "descartados": 6,
-        "investigacao": 4
-      },
-      {
-        "semana": 40,
-        "notificados": 25,
-        "confirmados": 2,
-        "descartados": 15,
-        "investigacao": 8
-      },
-      {
-        "semana": 41,
-        "notificados": 12,
-        "confirmados": 3,
-        "descartados": 2,
-        "investigacao": 7
-      },
-      {
-        "semana": 42,
-        "notificados": 21,
-        "confirmados": 1,
-        "descartados": 4,
-        "investigacao": 16
-      },
-      {
-        "semana": 43,
-        "notificados": 12,
-        "confirmados": 0,
-        "descartados": 1,
-        "investigacao": 11
-      },
-      {
-        "semana": 44,
-        "notificados": 3,
-        "confirmados": 0,
-        "descartados": 2,
-        "investigacao": 1
-      }
-    ],
-    "2025": [
-      {
-        "semana": 1,
-        "notificados": 44,
-        "confirmados": 19,
-        "descartados": 24,
-        "investigacao": 0
-      },
-      {
-        "semana": 2,
-        "notificados": 65,
-        "confirmados": 25,
-        "descartados": 39,
-        "investigacao": 1
-      },
-      {
-        "semana": 3,
-        "notificados": 76,
-        "confirmados": 30,
-        "descartados": 44,
-        "investigacao": 0
-      },
-      {
-        "semana": 4,
-        "notificados": 95,
-        "confirmados": 36,
-        "descartados": 57,
-        "investigacao": 1
-      },
-      {
-        "semana": 5,
-        "notificados": 112,
-        "confirmados": 44,
-        "descartados": 66,
-        "investigacao": 0
-      },
-      {
-        "semana": 6,
-        "notificados": 101,
-        "confirmados": 49,
-        "descartados": 50,
-        "investigacao": 0
-      },
-      {
-        "semana": 7,
-        "notificados": 113,
-        "confirmados": 49,
-        "descartados": 63,
-        "investigacao": 0
-      },
-      {
-        "semana": 8,
-        "notificados": 140,
-        "confirmados": 55,
-        "descartados": 83,
-        "investigacao": 1
-      },
-      {
-        "semana": 9,
-        "notificados": 142,
-        "confirmados": 54,
-        "descartados": 86,
-        "investigacao": 0
-      },
-      {
-        "semana": 10,
-        "notificados": 103,
-        "confirmados": 43,
-        "descartados": 58,
-        "investigacao": 0
-      },
-      {
-        "semana": 11,
-        "notificados": 131,
-        "confirmados": 53,
-        "descartados": 76,
-        "investigacao": 0
-      },
-      {
-        "semana": 12,
-        "notificados": 125,
-        "confirmados": 48,
-        "descartados": 77,
-        "investigacao": 0
-      },
-      {
-        "semana": 13,
-        "notificados": 151,
-        "confirmados": 50,
-        "descartados": 101,
-        "investigacao": 0
-      },
-      {
-        "semana": 14,
-        "notificados": 119,
-        "confirmados": 44,
-        "descartados": 74,
-        "investigacao": 0
-      },
-      {
-        "semana": 15,
-        "notificados": 97,
-        "confirmados": 25,
-        "descartados": 72,
-        "investigacao": 0
-      },
-      {
-        "semana": 16,
-        "notificados": 90,
-        "confirmados": 22,
-        "descartados": 65,
-        "investigacao": 2
-      },
-      {
-        "semana": 17,
-        "notificados": 61,
-        "confirmados": 22,
-        "descartados": 38,
-        "investigacao": 0
-      },
-      {
-        "semana": 18,
-        "notificados": 39,
-        "confirmados": 12,
         "descartados": 27,
         "investigacao": 0
       },
       {
-        "semana": 19,
-        "notificados": 51,
-        "confirmados": 20,
-        "descartados": 29,
-        "investigacao": 0
-      },
-      {
-        "semana": 20,
-        "notificados": 44,
-        "confirmados": 10,
-        "descartados": 32,
-        "investigacao": 0
-      },
-      {
-        "semana": 21,
-        "notificados": 60,
-        "confirmados": 16,
-        "descartados": 39,
-        "investigacao": 1
-      },
-      {
-        "semana": 22,
-        "notificados": 47,
-        "confirmados": 13,
-        "descartados": 30,
-        "investigacao": 0
-      },
-      {
-        "semana": 23,
-        "notificados": 40,
-        "confirmados": 12,
-        "descartados": 17,
-        "investigacao": 6
-      },
-      {
-        "semana": 24,
-        "notificados": 34,
-        "confirmados": 8,
-        "descartados": 21,
-        "investigacao": 1
-      },
-      {
-        "semana": 25,
-        "notificados": 29,
-        "confirmados": 5,
-        "descartados": 19,
-        "investigacao": 1
-      },
-      {
-        "semana": 26,
-        "notificados": 35,
-        "confirmados": 9,
-        "descartados": 21,
-        "investigacao": 0
-      },
-      {
-        "semana": 27,
-        "notificados": 32,
-        "confirmados": 4,
-        "descartados": 25,
-        "investigacao": 0
-      },
-      {
-        "semana": 28,
-        "notificados": 32,
-        "confirmados": 9,
-        "descartados": 20,
-        "investigacao": 0
-      },
-      {
-        "semana": 29,
-        "notificados": 34,
-        "confirmados": 9,
-        "descartados": 25,
-        "investigacao": 0
-      },
-      {
-        "semana": 30,
-        "notificados": 26,
-        "confirmados": 10,
-        "descartados": 16,
-        "investigacao": 0
-      },
-      {
         "semana": 31,
-        "notificados": 25,
-        "confirmados": 12,
-        "descartados": 12,
+        "notificados": 56,
+        "confirmados": 19,
+        "descartados": 31,
         "investigacao": 0
       },
       {
         "semana": 32,
-        "notificados": 48,
-        "confirmados": 15,
-        "descartados": 29,
+        "notificados": 73,
+        "confirmados": 29,
+        "descartados": 35,
         "investigacao": 0
       },
       {
         "semana": 33,
-        "notificados": 39,
-        "confirmados": 10,
-        "descartados": 25,
-        "investigacao": 0
+        "notificados": 55,
+        "confirmados": 16,
+        "descartados": 29,
+        "investigacao": 1
       },
       {
         "semana": 34,
-        "notificados": 28,
-        "confirmados": 6,
-        "descartados": 20,
+        "notificados": 57,
+        "confirmados": 18,
+        "descartados": 28,
         "investigacao": 0
       },
       {
         "semana": 35,
-        "notificados": 46,
-        "confirmados": 13,
-        "descartados": 30,
-        "investigacao": 1
+        "notificados": 55,
+        "confirmados": 18,
+        "descartados": 31,
+        "investigacao": 0
       },
       {
         "semana": 36,
-        "notificados": 27,
-        "confirmados": 5,
-        "descartados": 21,
+        "notificados": 29,
+        "confirmados": 14,
+        "descartados": 11,
         "investigacao": 0
       },
       {
         "semana": 37,
-        "notificados": 33,
-        "confirmados": 11,
+        "notificados": 47,
+        "confirmados": 15,
         "descartados": 22,
         "investigacao": 0
       },
       {
         "semana": 38,
-        "notificados": 32,
-        "confirmados": 9,
+        "notificados": 40,
+        "confirmados": 6,
         "descartados": 23,
-        "investigacao": 0
+        "investigacao": 1
       },
       {
         "semana": 39,
-        "notificados": 42,
-        "confirmados": 12,
-        "descartados": 28,
+        "notificados": 31,
+        "confirmados": 20,
+        "descartados": 7,
         "investigacao": 0
       },
       {
         "semana": 40,
-        "notificados": 30,
-        "confirmados": 8,
-        "descartados": 18,
-        "investigacao": 0
+        "notificados": 40,
+        "confirmados": 10,
+        "descartados": 23,
+        "investigacao": 7
       },
       {
         "semana": 41,
-        "notificados": 27,
-        "confirmados": 8,
-        "descartados": 16,
-        "investigacao": 0
+        "notificados": 24,
+        "confirmados": 12,
+        "descartados": 9,
+        "investigacao": 3
       },
       {
         "semana": 42,
-        "notificados": 38,
-        "confirmados": 6,
-        "descartados": 31,
-        "investigacao": 0
+        "notificados": 42,
+        "confirmados": 16,
+        "descartados": 11,
+        "investigacao": 15
       },
       {
         "semana": 43,
-        "notificados": 26,
-        "confirmados": 11,
-        "descartados": 13,
-        "investigacao": 0
+        "notificados": 25,
+        "confirmados": 5,
+        "descartados": 9,
+        "investigacao": 11
       },
       {
         "semana": 44,
-        "notificados": 29,
-        "confirmados": 9,
-        "descartados": 20,
-        "investigacao": 0
+        "notificados": 16,
+        "confirmados": 1,
+        "descartados": 7,
+        "investigacao": 8
       },
       {
         "semana": 45,
-        "notificados": 26,
-        "confirmados": 7,
-        "descartados": 16,
-        "investigacao": 0
+        "notificados": 15,
+        "confirmados": 4,
+        "descartados": 4,
+        "investigacao": 7
       },
       {
         "semana": 46,
-        "notificados": 53,
-        "confirmados": 14,
-        "descartados": 34,
-        "investigacao": 0
+        "notificados": 19,
+        "confirmados": 2,
+        "descartados": 5,
+        "investigacao": 12
       },
       {
         "semana": 47,
-        "notificados": 38,
-        "confirmados": 10,
-        "descartados": 25,
-        "investigacao": 0
-      },
-      {
-        "semana": 48,
-        "notificados": 56,
-        "confirmados": 9,
-        "descartados": 44,
-        "investigacao": 0
-      },
-      {
-        "semana": 49,
-        "notificados": 50,
-        "confirmados": 17,
-        "descartados": 31,
-        "investigacao": 0
-      },
-      {
-        "semana": 50,
-        "notificados": 44,
-        "confirmados": 10,
-        "descartados": 33,
-        "investigacao": 0
-      },
-      {
-        "semana": 51,
-        "notificados": 70,
-        "confirmados": 18,
-        "descartados": 40,
-        "investigacao": 1
-      },
-      {
-        "semana": 52,
-        "notificados": 41,
-        "confirmados": 15,
-        "descartados": 23,
-        "investigacao": 1
-      },
+        "notificados": 6,
+        "confirmados": 1,
+        "descartados": 1,
+        "investigacao": 4
+      }
+    ],
+    "2025": [
       {
         "semana": 53,
-        "notificados": 43,
-        "confirmados": 13,
-        "descartados": 26,
+        "notificados": 22,
+        "confirmados": 7,
+        "descartados": 14,
         "investigacao": 0
       }
     ],
@@ -4528,7 +4185,7 @@
       "desvio": 34.3,
       "limite_sup": 98.9,
       "limite_inf": 0,
-      "observado_2026": 72
+      "observado_2026": 73
     },
     {
       "semana": 2,
@@ -4536,7 +4193,7 @@
       "desvio": 21,
       "limite_sup": 70.8,
       "limite_inf": 0,
-      "observado_2026": 64
+      "observado_2026": 65
     },
     {
       "semana": 3,
@@ -4552,7 +4209,7 @@
       "desvio": 36.4,
       "limite_sup": 113.9,
       "limite_inf": 0,
-      "observado_2026": 96
+      "observado_2026": 104
     },
     {
       "semana": 5,
@@ -4576,7 +4233,7 @@
       "desvio": 68.7,
       "limite_sup": 188.7,
       "limite_inf": 0,
-      "observado_2026": 98
+      "observado_2026": 97
     },
     {
       "semana": 8,
@@ -4584,7 +4241,7 @@
       "desvio": 54.1,
       "limite_sup": 162.6,
       "limite_inf": 0,
-      "observado_2026": 110
+      "observado_2026": 111
     },
     {
       "semana": 9,
@@ -4592,7 +4249,7 @@
       "desvio": 43.3,
       "limite_sup": 138.6,
       "limite_inf": 0,
-      "observado_2026": 113
+      "observado_2026": 116
     },
     {
       "semana": 10,
@@ -4600,7 +4257,7 @@
       "desvio": 58.6,
       "limite_sup": 183.3,
       "limite_inf": 0,
-      "observado_2026": 117
+      "observado_2026": 115
     },
     {
       "semana": 11,
@@ -4608,7 +4265,7 @@
       "desvio": 38.3,
       "limite_sup": 134.7,
       "limite_inf": 0,
-      "observado_2026": 118
+      "observado_2026": 119
     },
     {
       "semana": 12,
@@ -4616,7 +4273,7 @@
       "desvio": 39,
       "limite_sup": 130.3,
       "limite_inf": 0,
-      "observado_2026": 136
+      "observado_2026": 133
     },
     {
       "semana": 13,
@@ -4624,7 +4281,7 @@
       "desvio": 29.2,
       "limite_sup": 112.2,
       "limite_inf": 0,
-      "observado_2026": 72
+      "observado_2026": 73
     },
     {
       "semana": 14,
@@ -4632,7 +4289,7 @@
       "desvio": 26.7,
       "limite_sup": 99.7,
       "limite_inf": 0,
-      "observado_2026": 97
+      "observado_2026": 96
     },
     {
       "semana": 15,
@@ -4640,7 +4297,7 @@
       "desvio": 27.8,
       "limite_sup": 91.1,
       "limite_inf": 0,
-      "observado_2026": 135
+      "observado_2026": 136
     },
     {
       "semana": 16,
@@ -4648,7 +4305,7 @@
       "desvio": 24.2,
       "limite_sup": 86.4,
       "limite_inf": 0,
-      "observado_2026": 107
+      "observado_2026": 108
     },
     {
       "semana": 17,
@@ -4664,7 +4321,7 @@
       "desvio": 28.3,
       "limite_sup": 92.4,
       "limite_inf": 0,
-      "observado_2026": 110
+      "observado_2026": 109
     },
     {
       "semana": 19,
@@ -4680,7 +4337,7 @@
       "desvio": 35.7,
       "limite_sup": 127.7,
       "limite_inf": 0,
-      "observado_2026": 135
+      "observado_2026": 136
     },
     {
       "semana": 21,
@@ -4688,7 +4345,7 @@
       "desvio": 32.6,
       "limite_sup": 108.2,
       "limite_inf": 0,
-      "observado_2026": 81
+      "observado_2026": 80
     },
     {
       "semana": 22,
@@ -4696,7 +4353,7 @@
       "desvio": 20.6,
       "limite_sup": 78,
       "limite_inf": 0,
-      "observado_2026": 77
+      "observado_2026": 78
     },
     {
       "semana": 23,
@@ -4712,7 +4369,7 @@
       "desvio": 29.4,
       "limite_sup": 95.2,
       "limite_inf": 0,
-      "observado_2026": 71
+      "observado_2026": 73
     },
     {
       "semana": 25,
@@ -4728,7 +4385,7 @@
       "desvio": 30.8,
       "limite_sup": 98.4,
       "limite_inf": 0,
-      "observado_2026": 74
+      "observado_2026": 75
     },
     {
       "semana": 27,
@@ -4736,7 +4393,7 @@
       "desvio": 14.2,
       "limite_sup": 50.1,
       "limite_inf": 0,
-      "observado_2026": 75
+      "observado_2026": 74
     },
     {
       "semana": 28,
@@ -4752,7 +4409,7 @@
       "desvio": 20.3,
       "limite_sup": 65.4,
       "limite_inf": 0,
-      "observado_2026": 63
+      "observado_2026": 65
     },
     {
       "semana": 30,
@@ -4760,7 +4417,7 @@
       "desvio": 12.4,
       "limite_sup": 44.6,
       "limite_inf": 0,
-      "observado_2026": 54
+      "observado_2026": 55
     },
     {
       "semana": 31,
@@ -4776,7 +4433,7 @@
       "desvio": 22.1,
       "limite_sup": 68.2,
       "limite_inf": 0,
-      "observado_2026": 72
+      "observado_2026": 73
     },
     {
       "semana": 33,
@@ -4784,7 +4441,7 @@
       "desvio": 20.8,
       "limite_sup": 63.5,
       "limite_inf": 0,
-      "observado_2026": 51
+      "observado_2026": 55
     },
     {
       "semana": 34,
@@ -4792,7 +4449,7 @@
       "desvio": 18.5,
       "limite_sup": 62.6,
       "limite_inf": 0,
-      "observado_2026": 55
+      "observado_2026": 57
     },
     {
       "semana": 35,
@@ -4816,7 +4473,7 @@
       "desvio": 21.7,
       "limite_sup": 69.6,
       "limite_inf": 0,
-      "observado_2026": 46
+      "observado_2026": 47
     },
     {
       "semana": 38,
@@ -4824,7 +4481,7 @@
       "desvio": 24,
       "limite_sup": 74,
       "limite_inf": 0,
-      "observado_2026": 34
+      "observado_2026": 40
     },
     {
       "semana": 39,
@@ -4832,7 +4489,7 @@
       "desvio": 28.9,
       "limite_sup": 79.2,
       "limite_inf": 0,
-      "observado_2026": 16
+      "observado_2026": 31
     },
     {
       "semana": 40,
@@ -4840,7 +4497,7 @@
       "desvio": 15.5,
       "limite_sup": 51.1,
       "limite_inf": 0,
-      "observado_2026": 25
+      "observado_2026": 40
     },
     {
       "semana": 41,
@@ -4848,7 +4505,7 @@
       "desvio": 23,
       "limite_sup": 63.8,
       "limite_inf": 0,
-      "observado_2026": 12
+      "observado_2026": 24
     },
     {
       "semana": 42,
@@ -4856,7 +4513,7 @@
       "desvio": 19.3,
       "limite_sup": 59.1,
       "limite_inf": 0,
-      "observado_2026": 21
+      "observado_2026": 42
     },
     {
       "semana": 43,
@@ -4864,7 +4521,7 @@
       "desvio": 8.4,
       "limite_sup": 34.5,
       "limite_inf": 1.5,
-      "observado_2026": 12
+      "observado_2026": 25
     },
     {
       "semana": 44,
@@ -4872,28 +4529,31 @@
       "desvio": 12.2,
       "limite_sup": 40.6,
       "limite_inf": 0,
-      "observado_2026": 3
+      "observado_2026": 16
     },
     {
       "semana": 45,
       "media": 19.4,
       "desvio": 13.1,
       "limite_sup": 45.1,
-      "limite_inf": 0
+      "limite_inf": 0,
+      "observado_2026": 15
     },
     {
       "semana": 46,
       "media": 27.9,
       "desvio": 29,
       "limite_sup": 84.7,
-      "limite_inf": 0
+      "limite_inf": 0,
+      "observado_2026": 19
     },
     {
       "semana": 47,
       "media": 27,
       "desvio": 24.5,
       "limite_sup": 75,
-      "limite_inf": 0
+      "limite_inf": 0,
+      "observado_2026": 6
     },
     {
       "semana": 48,
@@ -4934,500 +4594,493 @@
   "bairros": [
     {
       "bairro": "Guamá",
-      "total": 1828,
-      "total_2026": 287,
-      "confirmados": 855,
-      "descartados": 911
+      "total": 1682,
+      "total_2026": 302,
+      "confirmados": 798,
+      "descartados": 825
     },
     {
       "bairro": "Marco",
-      "total": 1458,
-      "total_2026": 207,
-      "confirmados": 548,
-      "descartados": 840
+      "total": 1374,
+      "total_2026": 216,
+      "confirmados": 516,
+      "descartados": 792
     },
     {
       "bairro": "Pedreira",
-      "total": 1483,
-      "total_2026": 169,
-      "confirmados": 613,
-      "descartados": 807
+      "total": 1373,
+      "total_2026": 184,
+      "confirmados": 570,
+      "descartados": 742
     },
     {
       "bairro": "Montese (Terra Firme)",
-      "total": 956,
-      "total_2026": 154,
-      "confirmados": 462,
-      "descartados": 456
+      "total": 872,
+      "total_2026": 161,
+      "confirmados": 435,
+      "descartados": 401
     },
     {
       "bairro": "Jurunas",
-      "total": 935,
-      "total_2026": 139,
-      "confirmados": 437,
-      "descartados": 462
+      "total": 869,
+      "total_2026": 145,
+      "confirmados": 411,
+      "descartados": 421
     },
     {
       "bairro": "Coqueiro",
-      "total": 1179,
-      "total_2026": 125,
-      "confirmados": 369,
-      "descartados": 688
-    },
-    {
-      "bairro": "Tapanã",
-      "total": 1035,
-      "total_2026": 109,
-      "confirmados": 297,
-      "descartados": 682
+      "total": 1015,
+      "total_2026": 127,
+      "confirmados": 322,
+      "descartados": 580
     },
     {
       "bairro": "Sacramenta",
-      "total": 1132,
-      "total_2026": 108,
-      "confirmados": 459,
-      "descartados": 630
+      "total": 1059,
+      "total_2026": 112,
+      "confirmados": 434,
+      "descartados": 589
     },
     {
-      "bairro": "Marambaia",
-      "total": 1079,
-      "total_2026": 100,
-      "confirmados": 417,
+      "bairro": "Tapanã",
+      "total": 910,
+      "total_2026": 108,
+      "confirmados": 261,
       "descartados": 604
     },
     {
-      "bairro": "Telégrafo",
-      "total": 808,
-      "total_2026": 91,
-      "confirmados": 334,
-      "descartados": 452
+      "bairro": "Marambaia",
+      "total": 913,
+      "total_2026": 102,
+      "confirmados": 337,
+      "descartados": 525
     },
     {
-      "bairro": "Parque Verde",
-      "total": 545,
-      "total_2026": 74,
-      "confirmados": 206,
-      "descartados": 298
+      "bairro": "Telégrafo",
+      "total": 696,
+      "total_2026": 92,
+      "confirmados": 283,
+      "descartados": 394
     },
     {
       "bairro": "Condor",
-      "total": 575,
-      "total_2026": 72,
-      "confirmados": 293,
-      "descartados": 262
+      "total": 547,
+      "total_2026": 77,
+      "confirmados": 287,
+      "descartados": 244
     },
     {
-      "bairro": "Barreiro",
-      "total": 623,
-      "total_2026": 59,
-      "confirmados": 258,
-      "descartados": 351
+      "bairro": "Parque Verde",
+      "total": 466,
+      "total_2026": 76,
+      "confirmados": 180,
+      "descartados": 249
     },
     {
       "bairro": "Umarizal",
-      "total": 597,
-      "total_2026": 59,
-      "confirmados": 255,
-      "descartados": 314
+      "total": 547,
+      "total_2026": 61,
+      "confirmados": 233,
+      "descartados": 288
     },
     {
-      "bairro": "Cremação",
-      "total": 555,
-      "total_2026": 56,
-      "confirmados": 235,
-      "descartados": 294
-    },
-    {
-      "bairro": "Campina",
-      "total": 368,
-      "total_2026": 56,
-      "confirmados": 103,
-      "descartados": 175
-    },
-    {
-      "bairro": "Curió-Utinga",
-      "total": 348,
-      "total_2026": 56,
-      "confirmados": 112,
-      "descartados": 225
-    },
-    {
-      "bairro": "Águas Lindas",
-      "total": 367,
-      "total_2026": 53,
-      "confirmados": 91,
-      "descartados": 209
-    },
-    {
-      "bairro": "Tenoné",
-      "total": 430,
-      "total_2026": 49,
-      "confirmados": 104,
+      "bairro": "Barreiro",
+      "total": 557,
+      "total_2026": 60,
+      "confirmados": 242,
       "descartados": 306
     },
     {
-      "bairro": "Maracangalha",
-      "total": 482,
-      "total_2026": 46,
-      "confirmados": 268,
-      "descartados": 198
+      "bairro": "Cremação",
+      "total": 516,
+      "total_2026": 58,
+      "confirmados": 227,
+      "descartados": 263
     },
     {
-      "bairro": "Canudos",
-      "total": 328,
-      "total_2026": 46,
-      "confirmados": 143,
-      "descartados": 173
+      "bairro": "Curió-Utinga",
+      "total": 317,
+      "total_2026": 58,
+      "confirmados": 100,
+      "descartados": 207
     },
     {
-      "bairro": "São João do Outeiro",
-      "total": 507,
-      "total_2026": 45,
-      "confirmados": 97,
-      "descartados": 392
+      "bairro": "Campina",
+      "total": 301,
+      "total_2026": 58,
+      "confirmados": 76,
+      "descartados": 148
+    },
+    {
+      "bairro": "Águas Lindas",
+      "total": 331,
+      "total_2026": 54,
+      "confirmados": 85,
+      "descartados": 192
+    },
+    {
+      "bairro": "Tenoné",
+      "total": 373,
+      "total_2026": 53,
+      "confirmados": 88,
+      "descartados": 269
     },
     {
       "bairro": "Pratinha",
-      "total": 394,
-      "total_2026": 45,
-      "confirmados": 115,
-      "descartados": 261
-    },
-    {
-      "bairro": "São Brás",
-      "total": 366,
-      "total_2026": 43,
-      "confirmados": 152,
-      "descartados": 196
-    },
-    {
-      "bairro": "Campina de Icoaraci",
-      "total": 467,
-      "total_2026": 40,
-      "confirmados": 97,
-      "descartados": 345
-    },
-    {
-      "bairro": "Bengui",
-      "total": 354,
-      "total_2026": 39,
-      "confirmados": 70,
-      "descartados": 256
-    },
-    {
-      "bairro": "Mangueirão",
-      "total": 331,
-      "total_2026": 39,
-      "confirmados": 95,
+      "total": 339,
+      "total_2026": 52,
+      "confirmados": 109,
       "descartados": 216
     },
     {
-      "bairro": "Cabanagem",
-      "total": 340,
-      "total_2026": 37,
-      "confirmados": 107,
-      "descartados": 197
+      "bairro": "Canudos",
+      "total": 308,
+      "total_2026": 49,
+      "confirmados": 135,
+      "descartados": 163
     },
     {
-      "bairro": "Paracuri",
-      "total": 483,
-      "total_2026": 34,
-      "confirmados": 85,
-      "descartados": 378
+      "bairro": "Maracangalha",
+      "total": 412,
+      "total_2026": 48,
+      "confirmados": 231,
+      "descartados": 167
     },
     {
-      "bairro": "Água Boa",
-      "total": 300,
-      "total_2026": 32,
-      "confirmados": 69,
-      "descartados": 224
+      "bairro": "São João do Outeiro",
+      "total": 473,
+      "total_2026": 45,
+      "confirmados": 88,
+      "descartados": 368
     },
     {
-      "bairro": "Cidade Velha",
-      "total": 281,
-      "total_2026": 31,
-      "confirmados": 140,
-      "descartados": 132
-    },
-    {
-      "bairro": "Cruzeiro",
-      "total": 288,
-      "total_2026": 29,
-      "confirmados": 52,
-      "descartados": 228
-    },
-    {
-      "bairro": "Maracacuera",
-      "total": 328,
-      "total_2026": 27,
-      "confirmados": 52,
-      "descartados": 254
-    },
-    {
-      "bairro": "Maracajá",
-      "total": 146,
-      "total_2026": 27,
-      "confirmados": 33,
-      "descartados": 109
-    },
-    {
-      "bairro": "Agulha",
-      "total": 395,
-      "total_2026": 26,
-      "confirmados": 70,
-      "descartados": 309
-    },
-    {
-      "bairro": "Parque Guajará",
-      "total": 229,
-      "total_2026": 25,
-      "confirmados": 56,
-      "descartados": 166
-    },
-    {
-      "bairro": "Nazaré",
-      "total": 239,
-      "total_2026": 24,
-      "confirmados": 107,
-      "descartados": 117
-    },
-    {
-      "bairro": "Souza",
-      "total": 233,
-      "total_2026": 24,
-      "confirmados": 92,
-      "descartados": 129
-    },
-    {
-      "bairro": "Batista Campos",
-      "total": 233,
-      "total_2026": 23,
-      "confirmados": 110,
-      "descartados": 117
-    },
-    {
-      "bairro": "ANANINDEUA CENTRO",
-      "total": 118,
-      "total_2026": 22,
-      "confirmados": 19,
-      "descartados": 72
-    },
-    {
-      "bairro": "Fátima",
-      "total": 214,
-      "total_2026": 21,
-      "confirmados": 96,
-      "descartados": 108
-    },
-    {
-      "bairro": "Arirambá",
-      "total": 78,
-      "total_2026": 20,
-      "confirmados": 10,
-      "descartados": 63
-    },
-    {
-      "bairro": "Val-de-Cães",
-      "total": 239,
-      "total_2026": 19,
-      "confirmados": 95,
-      "descartados": 135
-    },
-    {
-      "bairro": "Carananduba",
-      "total": 206,
-      "total_2026": 19,
-      "confirmados": 48,
-      "descartados": 152
-    },
-    {
-      "bairro": "Castanheira",
-      "total": 251,
-      "total_2026": 18,
-      "confirmados": 59,
+      "bairro": "São Brás",
+      "total": 320,
+      "total_2026": 44,
+      "confirmados": 130,
       "descartados": 172
     },
     {
-      "bairro": "Vila",
-      "total": 143,
-      "total_2026": 18,
-      "confirmados": 42,
-      "descartados": 94
+      "bairro": "Mangueirão",
+      "total": 309,
+      "total_2026": 42,
+      "confirmados": 89,
+      "descartados": 202
     },
     {
-      "bairro": "Ponta Grossa",
-      "total": 254,
-      "total_2026": 16,
-      "confirmados": 49,
-      "descartados": 196
+      "bairro": "Bengui",
+      "total": 305,
+      "total_2026": 42,
+      "confirmados": 61,
+      "descartados": 219
     },
     {
-      "bairro": "Brasília",
-      "total": 161,
-      "total_2026": 14,
-      "confirmados": 28,
+      "bairro": "Paracuri",
+      "total": 453,
+      "total_2026": 40,
+      "confirmados": 81,
+      "descartados": 353
+    },
+    {
+      "bairro": "Campina de Icoaraci",
+      "total": 393,
+      "total_2026": 40,
+      "confirmados": 89,
+      "descartados": 284
+    },
+    {
+      "bairro": "Cabanagem",
+      "total": 297,
+      "total_2026": 37,
+      "confirmados": 100,
+      "descartados": 166
+    },
+    {
+      "bairro": "Água Boa",
+      "total": 281,
+      "total_2026": 34,
+      "confirmados": 66,
+      "descartados": 208
+    },
+    {
+      "bairro": "Maracacuera",
+      "total": 281,
+      "total_2026": 32,
+      "confirmados": 41,
+      "descartados": 219
+    },
+    {
+      "bairro": "Cidade Velha",
+      "total": 259,
+      "total_2026": 32,
+      "confirmados": 128,
       "descartados": 123
     },
     {
-      "bairro": "ICUI GUAJARA",
-      "total": 58,
-      "total_2026": 14,
-      "confirmados": 6,
-      "descartados": 40
+      "bairro": "Cruzeiro",
+      "total": 261,
+      "total_2026": 29,
+      "confirmados": 50,
+      "descartados": 204
+    },
+    {
+      "bairro": "Parque Guajará",
+      "total": 172,
+      "total_2026": 29,
+      "confirmados": 44,
+      "descartados": 120
+    },
+    {
+      "bairro": "Maracajá",
+      "total": 135,
+      "total_2026": 28,
+      "confirmados": 33,
+      "descartados": 99
+    },
+    {
+      "bairro": "Agulha",
+      "total": 365,
+      "total_2026": 27,
+      "confirmados": 68,
+      "descartados": 282
+    },
+    {
+      "bairro": "Batista Campos",
+      "total": 219,
+      "total_2026": 25,
+      "confirmados": 104,
+      "descartados": 109
+    },
+    {
+      "bairro": "Souza",
+      "total": 177,
+      "total_2026": 25,
+      "confirmados": 59,
+      "descartados": 106
+    },
+    {
+      "bairro": "Fátima",
+      "total": 192,
+      "total_2026": 24,
+      "confirmados": 86,
+      "descartados": 96
+    },
+    {
+      "bairro": "Carananduba",
+      "total": 190,
+      "total_2026": 24,
+      "confirmados": 45,
+      "descartados": 140
+    },
+    {
+      "bairro": "Nazaré",
+      "total": 207,
+      "total_2026": 23,
+      "confirmados": 88,
+      "descartados": 105
+    },
+    {
+      "bairro": "ANANINDEUA CENTRO",
+      "total": 84,
+      "total_2026": 22,
+      "confirmados": 12,
+      "descartados": 45
+    },
+    {
+      "bairro": "Arirambá",
+      "total": 73,
+      "total_2026": 21,
+      "confirmados": 10,
+      "descartados": 58
+    },
+    {
+      "bairro": "Castanheira",
+      "total": 219,
+      "total_2026": 20,
+      "confirmados": 53,
+      "descartados": 147
+    },
+    {
+      "bairro": "Val-de-Cães",
+      "total": 202,
+      "total_2026": 19,
+      "confirmados": 81,
+      "descartados": 114
     },
     {
       "bairro": "Murubira",
       "total": 53,
-      "total_2026": 14,
-      "confirmados": 7,
-      "descartados": 45
+      "total_2026": 19,
+      "confirmados": 9,
+      "descartados": 43
     },
     {
-      "bairro": "Guanabara",
-      "total": 85,
-      "total_2026": 12,
-      "confirmados": 23,
-      "descartados": 45
+      "bairro": "Vila",
+      "total": 124,
+      "total_2026": 18,
+      "confirmados": 37,
+      "descartados": 81
+    },
+    {
+      "bairro": "Ponta Grossa",
+      "total": 230,
+      "total_2026": 17,
+      "confirmados": 45,
+      "descartados": 177
+    },
+    {
+      "bairro": "Brasília",
+      "total": 154,
+      "total_2026": 14,
+      "confirmados": 25,
+      "descartados": 120
+    },
+    {
+      "bairro": "ICUI GUAJARA",
+      "total": 42,
+      "total_2026": 14,
+      "confirmados": 4,
+      "descartados": 26
     },
     {
       "bairro": "CIDADE NOVA I CID NOVA",
-      "total": 91,
-      "total_2026": 11,
-      "confirmados": 18,
-      "descartados": 62
+      "total": 54,
+      "total_2026": 13,
+      "confirmados": 9,
+      "descartados": 32
+    },
+    {
+      "bairro": "Guanabara",
+      "total": 66,
+      "total_2026": 12,
+      "confirmados": 14,
+      "descartados": 35
     },
     {
       "bairro": "MAGUARI",
-      "total": 50,
-      "total_2026": 11,
-      "confirmados": 6,
-      "descartados": 30
-    },
-    {
-      "bairro": "São Francisco",
-      "total": 39,
-      "total_2026": 11,
-      "confirmados": 7,
-      "descartados": 29
-    },
-    {
-      "bairro": "QUARENTA HORAS",
-      "total": 34,
-      "total_2026": 11,
-      "confirmados": 6,
-      "descartados": 21
-    },
-    {
-      "bairro": "Una",
-      "total": 52,
-      "total_2026": 10,
-      "confirmados": 7,
-      "descartados": 33
-    },
-    {
-      "bairro": "Águas Negras",
-      "total": 170,
-      "total_2026": 9,
-      "confirmados": 19,
-      "descartados": 144
-    },
-    {
-      "bairro": "Reduto",
-      "total": 102,
-      "total_2026": 9,
-      "confirmados": 38,
-      "descartados": 57
-    },
-    {
-      "bairro": "Chapéu Virado",
-      "total": 49,
-      "total_2026": 9,
-      "confirmados": 10,
-      "descartados": 39
-    },
-    {
-      "bairro": "CURUCAMBA",
-      "total": 32,
-      "total_2026": 9,
-      "confirmados": 5,
-      "descartados": 16
-    },
-    {
-      "bairro": "ATALAIA",
-      "total": 39,
-      "total_2026": 8,
-      "confirmados": 8,
-      "descartados": 24
-    },
-    {
-      "bairro": "Sucurijuquara",
-      "total": 64,
-      "total_2026": 7,
-      "confirmados": 20,
-      "descartados": 41
-    },
-    {
-      "bairro": "Baía do Sol",
-      "total": 79,
-      "total_2026": 6,
-      "confirmados": 26,
-      "descartados": 49
-    },
-    {
-      "bairro": "Aeroporto",
-      "total": 47,
-      "total_2026": 6,
-      "confirmados": 15,
-      "descartados": 31
-    },
-    {
-      "bairro": "AGUAS BRANCAS",
-      "total": 44,
-      "total_2026": 6,
-      "confirmados": 10,
+      "total": 37,
+      "total_2026": 12,
+      "confirmados": 3,
       "descartados": 23
     },
     {
-      "bairro": "Praia Grande",
-      "total": 34,
-      "total_2026": 6,
+      "bairro": "São Francisco",
+      "total": 36,
+      "total_2026": 12,
       "confirmados": 7,
       "descartados": 26
     },
     {
-      "bairro": "Itaiteua",
-      "total": 66,
-      "total_2026": 5,
+      "bairro": "Una",
+      "total": 43,
+      "total_2026": 11,
+      "confirmados": 6,
+      "descartados": 26
+    },
+    {
+      "bairro": "QUARENTA HORAS",
+      "total": 26,
+      "total_2026": 11,
+      "confirmados": 3,
+      "descartados": 17
+    },
+    {
+      "bairro": "Águas Negras",
+      "total": 153,
+      "total_2026": 10,
+      "confirmados": 17,
+      "descartados": 129
+    },
+    {
+      "bairro": "Chapéu Virado",
+      "total": 39,
+      "total_2026": 10,
       "confirmados": 10,
+      "descartados": 29
+    },
+    {
+      "bairro": "CURUCAMBA",
+      "total": 25,
+      "total_2026": 9,
+      "confirmados": 3,
+      "descartados": 11
+    },
+    {
+      "bairro": "Reduto",
+      "total": 89,
+      "total_2026": 8,
+      "confirmados": 31,
       "descartados": 53
     },
     {
-      "bairro": "Mangueiras",
-      "total": 49,
+      "bairro": "Sucurijuquara",
+      "total": 38,
+      "total_2026": 8,
+      "confirmados": 5,
+      "descartados": 31
+    },
+    {
+      "bairro": "ATALAIA",
+      "total": 37,
+      "total_2026": 8,
+      "confirmados": 8,
+      "descartados": 22
+    },
+    {
+      "bairro": "Aeroporto",
+      "total": 45,
+      "total_2026": 7,
+      "confirmados": 15,
+      "descartados": 29
+    },
+    {
+      "bairro": "AGUAS BRANCAS",
+      "total": 39,
+      "total_2026": 7,
+      "confirmados": 6,
+      "descartados": 24
+    },
+    {
+      "bairro": "Baía do Sol",
+      "total": 58,
+      "total_2026": 6,
+      "confirmados": 14,
+      "descartados": 40
+    },
+    {
+      "bairro": "Praia Grande",
+      "total": 32,
+      "total_2026": 6,
+      "confirmados": 6,
+      "descartados": 25
+    },
+    {
+      "bairro": "Itaiteua",
+      "total": 57,
       "total_2026": 5,
-      "confirmados": 12,
-      "descartados": 37
+      "confirmados": 9,
+      "descartados": 45
+    },
+    {
+      "bairro": "Mangueiras",
+      "total": 43,
+      "total_2026": 5,
+      "confirmados": 7,
+      "descartados": 36
     },
     {
       "bairro": "MURININ",
-      "total": 15,
+      "total": 12,
       "total_2026": 5,
       "confirmados": 2,
-      "descartados": 8
+      "descartados": 6
     },
     {
       "bairro": "Farol",
-      "total": 36,
+      "total": 32,
       "total_2026": 4,
       "confirmados": 3,
-      "descartados": 32
-    },
-    {
-      "bairro": "Aurá",
-      "total": 24,
-      "total_2026": 4,
-      "confirmados": 3,
-      "descartados": 13
+      "descartados": 28
     },
     {
       "bairro": "Caruara",
@@ -5437,6 +5090,13 @@
       "descartados": 20
     },
     {
+      "bairro": "Aurá",
+      "total": 22,
+      "total_2026": 4,
+      "confirmados": 3,
+      "descartados": 11
+    },
+    {
       "bairro": "Porto Arthur",
       "total": 14,
       "total_2026": 4,
@@ -5444,43 +5104,57 @@
       "descartados": 10
     },
     {
-      "bairro": "PIONEIRO",
-      "total": 13,
+      "bairro": "VILA DO CONDE",
+      "total": 7,
       "total_2026": 4,
-      "confirmados": 4,
-      "descartados": 5
+      "confirmados": 0,
+      "descartados": 6
     },
     {
       "bairro": "Natal do Murubira",
-      "total": 25,
+      "total": 23,
       "total_2026": 3,
-      "confirmados": 3,
-      "descartados": 21
+      "confirmados": 2,
+      "descartados": 20
     },
     {
       "bairro": "ZONA RURAL",
-      "total": 24,
+      "total": 23,
       "total_2026": 3,
       "confirmados": 1,
-      "descartados": 10
+      "descartados": 9
+    },
+    {
+      "bairro": "PIONEIRO",
+      "total": 12,
+      "total_2026": 3,
+      "confirmados": 5,
+      "descartados": 7
+    },
+    {
+      "bairro": "CONJICUI GUAJARA",
+      "total": 6,
+      "total_2026": 3,
+      "confirmados": 0,
+      "descartados": 3
     },
     {
       "bairro": "JADERLANDIA",
-      "total": 9,
+      "total": 6,
       "total_2026": 3,
-      "confirmados": 4,
-      "descartados": 1
+      "confirmados": 1,
+      "descartados": 2
     },
     {
       "bairro": "PAAR",
-      "total": 9,
+      "total": 6,
       "total_2026": 3,
-      "confirmados": 1,
-      "descartados": 5
+      "confirmados": 0,
+      "descartados": 3
     },
     {
       "bairro": "SAO MIGUEL DO GUAMA CENTRO",
-      "total": 6,
+      "total": 5,
       "total_2026": 3,
       "confirmados": 1,
       "descartados": 1
@@ -5494,65 +5168,51 @@
     },
     {
       "bairro": "DECOUVILLE",
-      "total": 17,
+      "total": 13,
       "total_2026": 2,
       "confirmados": 1,
       "descartados": 8
     },
     {
       "bairro": "CIDADE NOVA",
-      "total": 13,
-      "total_2026": 2,
-      "confirmados": 1,
-      "descartados": 6
-    },
-    {
-      "bairro": "São Clemente",
-      "total": 10,
-      "total_2026": 2,
-      "confirmados": 2,
-      "descartados": 6
-    },
-    {
-      "bairro": "CONJICUI GUAJARA",
-      "total": 7,
+      "total": 11,
       "total_2026": 2,
       "confirmados": 0,
       "descartados": 5
     },
     {
-      "bairro": "JIBOIA BRANCA",
-      "total": 7,
+      "bairro": "São Clemente",
+      "total": 9,
       "total_2026": 2,
-      "confirmados": 1,
-      "descartados": 5
+      "confirmados": 2,
+      "descartados": 6
     },
     {
       "bairro": "BETANIA",
       "total": 6,
       "total_2026": 2,
       "confirmados": 0,
-      "descartados": 5
-    },
-    {
-      "bairro": "VILA DO CONDE",
-      "total": 6,
-      "total_2026": 2,
-      "confirmados": 0,
       "descartados": 6
     },
     {
-      "bairro": "AURORA DO PARA CENTRO",
-      "total": 4,
+      "bairro": "JIBOIA BRANCA",
+      "total": 6,
       "total_2026": 2,
       "confirmados": 1,
-      "descartados": 2
+      "descartados": 4
+    },
+    {
+      "bairro": "MARITUBA",
+      "total": 5,
+      "total_2026": 2,
+      "confirmados": 0,
+      "descartados": 4
     },
     {
       "bairro": "PIRAPORA",
       "total": 4,
       "total_2026": 2,
-      "confirmados": 0,
+      "confirmados": 2,
       "descartados": 2
     },
     {
@@ -5591,13 +5251,6 @@
       "descartados": 0
     },
     {
-      "bairro": "SAO DOMINGOS DO CAPIM",
-      "total": 2,
-      "total_2026": 2,
-      "confirmados": 0,
-      "descartados": 0
-    },
-    {
       "bairro": "SAO JUDAS",
       "total": 2,
       "total_2026": 2,
@@ -5606,101 +5259,73 @@
     },
     {
       "bairro": "NOVA MARITUBA",
-      "total": 12,
+      "total": 10,
       "total_2026": 1,
-      "confirmados": 1,
-      "descartados": 6
+      "confirmados": 2,
+      "descartados": 5
     },
     {
       "bairro": "Bonfim",
-      "total": 10,
+      "total": 9,
       "total_2026": 1,
-      "confirmados": 1,
+      "confirmados": 0,
       "descartados": 9
     },
     {
-      "bairro": "JUAZEIRO",
-      "total": 8,
+      "bairro": "SANTA ROSA",
+      "total": 7,
       "total_2026": 1,
-      "confirmados": 4,
-      "descartados": 4
+      "confirmados": 2,
+      "descartados": 3
     },
     {
-      "bairro": "SANTA ROSA",
-      "total": 8,
+      "bairro": "JUAZEIRO",
+      "total": 6,
       "total_2026": 1,
       "confirmados": 3,
       "descartados": 3
     },
     {
       "bairro": "VILA NOVA",
-      "total": 7,
+      "total": 6,
       "total_2026": 1,
       "confirmados": 0,
       "descartados": 4
     },
     {
       "bairro": "AMERICANO",
-      "total": 6,
-      "total_2026": 1,
-      "confirmados": 3,
-      "descartados": 3
-    },
-    {
-      "bairro": "ESTRELA",
-      "total": 6,
+      "total": 5,
       "total_2026": 1,
       "confirmados": 2,
       "descartados": 3
     },
     {
       "bairro": "SANTA MARIA",
-      "total": 6,
+      "total": 5,
       "total_2026": 1,
-      "confirmados": 2,
+      "confirmados": 1,
+      "descartados": 2
+    },
+    {
+      "bairro": "ESTRELA",
+      "total": 4,
+      "total_2026": 1,
+      "confirmados": 1,
       "descartados": 2
     },
     {
       "bairro": "SAO JOSE",
-      "total": 6,
-      "total_2026": 1,
-      "confirmados": 1,
-      "descartados": 4
-    },
-    {
-      "bairro": "MARITUBA",
       "total": 4,
       "total_2026": 1,
       "confirmados": 0,
       "descartados": 3
     },
     {
-      "bairro": "NOVA OLINDA",
-      "total": 4,
-      "total_2026": 1,
-      "confirmados": 0,
-      "descartados": 4
-    },
-    {
-      "bairro": "NOVO",
-      "total": 4,
-      "total_2026": 1,
-      "confirmados": 0,
-      "descartados": 3
-    },
-    {
-      "bairro": "SANTA LUCIA",
-      "total": 4,
-      "total_2026": 1,
-      "confirmados": 2,
-      "descartados": 0
-    },
-    {
-      "bairro": "BAIRRO NOVO DO 5",
+      "bairro": "AURORA DO PARA CENTRO",
       "total": 3,
       "total_2026": 1,
       "confirmados": 0,
-      "descartados": 3
+      "descartados": 2
     },
     {
       "bairro": "BELEM",
@@ -5731,11 +5356,25 @@
       "descartados": 3
     },
     {
+      "bairro": "NOVA OLINDA",
+      "total": 3,
+      "total_2026": 1,
+      "confirmados": 0,
+      "descartados": 3
+    },
+    {
       "bairro": "NOVA UNIAO",
       "total": 3,
       "total_2026": 1,
       "confirmados": 0,
       "descartados": 1
+    },
+    {
+      "bairro": "NOVO",
+      "total": 3,
+      "total_2026": 1,
+      "confirmados": 0,
+      "descartados": 2
     },
     {
       "bairro": "PERPETUO SOCORRO",
@@ -5752,6 +5391,13 @@
       "descartados": 1
     },
     {
+      "bairro": "SANTA LUCIA",
+      "total": 3,
+      "total_2026": 1,
+      "confirmados": 1,
+      "descartados": 0
+    },
+    {
       "bairro": "AREA RURAL",
       "total": 2,
       "total_2026": 1,
@@ -5766,11 +5412,11 @@
       "descartados": 1
     },
     {
-      "bairro": "BELA VISTA I",
+      "bairro": "BAIRRO NOVO DO 5",
       "total": 2,
       "total_2026": 1,
-      "confirmados": 1,
-      "descartados": 0
+      "confirmados": 0,
+      "descartados": 2
     },
     {
       "bairro": "BENEVIDES",
@@ -5815,13 +5461,6 @@
       "descartados": 1
     },
     {
-      "bairro": "GUAJARA",
-      "total": 2,
-      "total_2026": 1,
-      "confirmados": 0,
-      "descartados": 0
-    },
-    {
       "bairro": "MADRE TEREZA",
       "total": 2,
       "total_2026": 1,
@@ -5843,13 +5482,6 @@
       "descartados": 1
     },
     {
-      "bairro": "PADRE ALBERTO TROMBINI",
-      "total": 2,
-      "total_2026": 1,
-      "confirmados": 1,
-      "descartados": 1
-    },
-    {
       "bairro": "SANTA RITA",
       "total": 2,
       "total_2026": 1,
@@ -5868,21 +5500,14 @@
       "total": 2,
       "total_2026": 1,
       "confirmados": 0,
-      "descartados": 1
-    },
-    {
-      "bairro": "AGUA RASA",
-      "total": 1,
-      "total_2026": 1,
-      "confirmados": 0,
-      "descartados": 0
+      "descartados": 2
     },
     {
       "bairro": "AGUAS VERDES",
       "total": 1,
       "total_2026": 1,
       "confirmados": 0,
-      "descartados": 0
+      "descartados": 1
     },
     {
       "bairro": "ALDEIA PARKTEJE   MAE MARIA",
@@ -5903,7 +5528,14 @@
       "total": 1,
       "total_2026": 1,
       "confirmados": 0,
-      "descartados": 0
+      "descartados": 1
+    },
+    {
+      "bairro": "ALTO DO SUMARE",
+      "total": 1,
+      "total_2026": 1,
+      "confirmados": 0,
+      "descartados": 1
     },
     {
       "bairro": "APARECIDA",
@@ -5927,7 +5559,21 @@
       "descartados": 0
     },
     {
+      "bairro": "BELA VISTA I",
+      "total": 1,
+      "total_2026": 1,
+      "confirmados": 0,
+      "descartados": 0
+    },
+    {
       "bairro": "BOM JESUS KM 47",
+      "total": 1,
+      "total_2026": 1,
+      "confirmados": 0,
+      "descartados": 0
+    },
+    {
+      "bairro": "BUTANTA",
       "total": 1,
       "total_2026": 1,
       "confirmados": 0,
@@ -5952,13 +5598,13 @@
       "total": 1,
       "total_2026": 1,
       "confirmados": 0,
-      "descartados": 0
+      "descartados": 1
     },
     {
       "bairro": "CIDADE NOVA 8",
       "total": 1,
       "total_2026": 1,
-      "confirmados": 0,
+      "confirmados": 1,
       "descartados": 0
     },
     {
@@ -5976,7 +5622,7 @@
       "descartados": 0
     },
     {
-      "bairro": "EXPANSAO DISTRITO INDUSTRIAL",
+      "bairro": "DISTRITO I",
       "total": 1,
       "total_2026": 1,
       "confirmados": 0,
@@ -5990,7 +5636,28 @@
       "descartados": 1
     },
     {
+      "bairro": "GRANJAICUI",
+      "total": 1,
+      "total_2026": 1,
+      "confirmados": 0,
+      "descartados": 0
+    },
+    {
+      "bairro": "GUAJARA",
+      "total": 1,
+      "total_2026": 1,
+      "confirmados": 0,
+      "descartados": 0
+    },
+    {
       "bairro": "GUARIJU",
+      "total": 1,
+      "total_2026": 1,
+      "confirmados": 0,
+      "descartados": 1
+    },
+    {
+      "bairro": "IGNORADO",
       "total": 1,
       "total_2026": 1,
       "confirmados": 0,
@@ -6008,13 +5675,13 @@
       "total": 1,
       "total_2026": 1,
       "confirmados": 0,
-      "descartados": 0
+      "descartados": 1
     },
     {
       "bairro": "IMPERATRIZ CENTRO",
       "total": 1,
       "total_2026": 1,
-      "confirmados": 0,
+      "confirmados": 1,
       "descartados": 0
     },
     {
@@ -6037,6 +5704,13 @@
       "total_2026": 1,
       "confirmados": 0,
       "descartados": 1
+    },
+    {
+      "bairro": "JARDIM MIRAI",
+      "total": 1,
+      "total_2026": 1,
+      "confirmados": 0,
+      "descartados": 0
     },
     {
       "bairro": "JARDIM PAULISTA",
@@ -6109,6 +5783,13 @@
       "descartados": 1
     },
     {
+      "bairro": "PADRE ALBERTO TROMBINI",
+      "total": 1,
+      "total_2026": 1,
+      "confirmados": 1,
+      "descartados": 0
+    },
+    {
       "bairro": "PARQUE GAUJARA",
       "total": 1,
       "total_2026": 1,
@@ -6151,6 +5832,20 @@
       "descartados": 1
     },
     {
+      "bairro": "SAO  SEBASTIAO 4",
+      "total": 1,
+      "total_2026": 1,
+      "confirmados": 0,
+      "descartados": 0
+    },
+    {
+      "bairro": "SAO DOMINGOS DO CAPIM",
+      "total": 1,
+      "total_2026": 1,
+      "confirmados": 0,
+      "descartados": 0
+    },
+    {
       "bairro": "SAO MANUEL",
       "total": 1,
       "total_2026": 1,
@@ -6162,6 +5857,13 @@
       "total": 1,
       "total_2026": 1,
       "confirmados": 1,
+      "descartados": 0
+    },
+    {
+      "bairro": "SE",
+      "total": 1,
+      "total_2026": 1,
+      "confirmados": 0,
       "descartados": 0
     },
     {
@@ -6183,14 +5885,14 @@
       "total": 1,
       "total_2026": 1,
       "confirmados": 0,
-      "descartados": 0
+      "descartados": 1
     },
     {
       "bairro": "TROPICAL",
       "total": 1,
       "total_2026": 1,
       "confirmados": 0,
-      "descartados": 0
+      "descartados": 1
     },
     {
       "bairro": "UPA",
@@ -6207,18 +5909,25 @@
       "descartados": 0
     },
     {
-      "bairro": "VILA FORMOSA",
+      "bairro": "VILA FRANCA",
+      "total": 1,
+      "total_2026": 1,
+      "confirmados": 0,
+      "descartados": 1
+    },
+    {
+      "bairro": "VILA GUILHERME",
       "total": 1,
       "total_2026": 1,
       "confirmados": 0,
       "descartados": 0
     },
     {
-      "bairro": "VILA FRANCA",
+      "bairro": "VILA PRUDENTE",
       "total": 1,
       "total_2026": 1,
       "confirmados": 0,
-      "descartados": 1
+      "descartados": 0
     },
     {
       "bairro": "VILA RICA",
@@ -6236,10 +5945,10 @@
     },
     {
       "bairro": "Paraíso",
-      "total": 25,
+      "total": 21,
       "total_2026": 0,
       "confirmados": 3,
-      "descartados": 20
+      "descartados": 16
     },
     {
       "bairro": "Marahú",
@@ -6249,20 +5958,6 @@
       "descartados": 18
     },
     {
-      "bairro": "LIBERDADE",
-      "total": 8,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 4
-    },
-    {
-      "bairro": "NUCLEO URBANO",
-      "total": 8,
-      "total_2026": 0,
-      "confirmados": 2,
-      "descartados": 6
-    },
-    {
       "bairro": "PEDREIRINHA",
       "total": 8,
       "total_2026": 0,
@@ -6270,18 +5965,11 @@
       "descartados": 5
     },
     {
-      "bairro": "IANETAMA",
+      "bairro": "LIBERDADE",
       "total": 7,
       "total_2026": 0,
-      "confirmados": 1,
+      "confirmados": 0,
       "descartados": 4
-    },
-    {
-      "bairro": "LEVILANDIA",
-      "total": 7,
-      "total_2026": 0,
-      "confirmados": 2,
-      "descartados": 3
     },
     {
       "bairro": "MATINHA",
@@ -6312,13 +6000,6 @@
       "descartados": 5
     },
     {
-      "bairro": "ALEGRIA",
-      "total": 5,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 3
-    },
-    {
       "bairro": "ALGODOAL",
       "total": 5,
       "total_2026": 0,
@@ -6333,11 +6014,25 @@
       "descartados": 4
     },
     {
+      "bairro": "IANETAMA",
+      "total": 5,
+      "total_2026": 0,
+      "confirmados": 0,
+      "descartados": 3
+    },
+    {
       "bairro": "INVASAO IGARACOCO",
       "total": 5,
       "total_2026": 0,
       "confirmados": 0,
       "descartados": 5
+    },
+    {
+      "bairro": "NUCLEO URBANO",
+      "total": 5,
+      "total_2026": 0,
+      "confirmados": 1,
+      "descartados": 4
     },
     {
       "bairro": "PARK GUAJARA",
@@ -6361,24 +6056,10 @@
       "descartados": 3
     },
     {
-      "bairro": "VILA DOS CABANOS",
-      "total": 5,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 4
-    },
-    {
-      "bairro": "CENTRO ANTIGARAPEACU",
+      "bairro": "ALEGRIA",
       "total": 4,
       "total_2026": 0,
       "confirmados": 0,
-      "descartados": 2
-    },
-    {
-      "bairro": "CIDADE NOVA 1",
-      "total": 4,
-      "total_2026": 0,
-      "confirmados": 1,
       "descartados": 2
     },
     {
@@ -6403,6 +6084,13 @@
       "descartados": 3
     },
     {
+      "bairro": "LEVILANDIA",
+      "total": 4,
+      "total_2026": 0,
+      "confirmados": 2,
+      "descartados": 0
+    },
+    {
       "bairro": "NOVA MARAMBAIA",
       "total": 4,
       "total_2026": 0,
@@ -6410,25 +6098,11 @@
       "descartados": 2
     },
     {
-      "bairro": "RESIDENCIAL CASTANHEIRA",
+      "bairro": "VILA DOS CABANOS",
       "total": 4,
-      "total_2026": 0,
-      "confirmados": 2,
-      "descartados": 2
-    },
-    {
-      "bairro": "SAO SEBASTIAO",
-      "total": 4,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 3
-    },
-    {
-      "bairro": "APEU",
-      "total": 3,
       "total_2026": 0,
       "confirmados": 0,
-      "descartados": 2
+      "descartados": 3
     },
     {
       "bairro": "ASSENTAMENTO IRMA DORATHY STANG 01 PA 391",
@@ -6445,20 +6119,6 @@
       "descartados": 3
     },
     {
-      "bairro": "AVIACAO",
-      "total": 3,
-      "total_2026": 0,
-      "confirmados": 2,
-      "descartados": 1
-    },
-    {
-      "bairro": "BELA VISTA",
-      "total": 3,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "BOA VISTA",
       "total": 3,
       "total_2026": 0,
@@ -6473,6 +6133,13 @@
       "descartados": 1
     },
     {
+      "bairro": "CENTRO ANTIGARAPEACU",
+      "total": 3,
+      "total_2026": 0,
+      "confirmados": 0,
+      "descartados": 1
+    },
+    {
       "bairro": "CENTRO PA CIDAPAR I PA 0081000",
       "total": 3,
       "total_2026": 0,
@@ -6480,10 +6147,10 @@
       "descartados": 0
     },
     {
-      "bairro": "CID NOVA VIII",
+      "bairro": "CIDADE NOVA 1",
       "total": 3,
       "total_2026": 0,
-      "confirmados": 2,
+      "confirmados": 1,
       "descartados": 1
     },
     {
@@ -6492,20 +6159,6 @@
       "total_2026": 0,
       "confirmados": 0,
       "descartados": 2
-    },
-    {
-      "bairro": "DOM ARISTIDES",
-      "total": 3,
-      "total_2026": 0,
-      "confirmados": 2,
-      "descartados": 0
-    },
-    {
-      "bairro": "ESTARAS",
-      "total": 3,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
     },
     {
       "bairro": "FAZENDINHA",
@@ -6522,25 +6175,11 @@
       "descartados": 1
     },
     {
-      "bairro": "JARDIM DAS ACACIAS",
-      "total": 3,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 2
-    },
-    {
       "bairro": "JARDIM SIDERAL",
       "total": 3,
       "total_2026": 0,
       "confirmados": 0,
       "descartados": 3
-    },
-    {
-      "bairro": "MADRE TERESA",
-      "total": 3,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 1
     },
     {
       "bairro": "MAGUARI I",
@@ -6557,13 +6196,6 @@
       "descartados": 1
     },
     {
-      "bairro": "NOVA VIDA",
-      "total": 3,
-      "total_2026": 0,
-      "confirmados": 2,
-      "descartados": 0
-    },
-    {
       "bairro": "PACOVAL",
       "total": 3,
       "total_2026": 0,
@@ -6576,6 +6208,13 @@
       "total_2026": 0,
       "confirmados": 1,
       "descartados": 0
+    },
+    {
+      "bairro": "RESIDENCIAL CASTANHEIRA",
+      "total": 3,
+      "total_2026": 0,
+      "confirmados": 1,
+      "descartados": 2
     },
     {
       "bairro": "RIBEIRINHO",
@@ -6606,17 +6245,10 @@
       "descartados": 3
     },
     {
-      "bairro": "TRIANGULO",
+      "bairro": "SAO SEBASTIAO",
       "total": 3,
       "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 3
-    },
-    {
-      "bairro": "VILA PERMANENTE",
-      "total": 3,
-      "total_2026": 0,
-      "confirmados": 0,
+      "confirmados": 1,
       "descartados": 2
     },
     {
@@ -6648,13 +6280,6 @@
       "descartados": 0
     },
     {
-      "bairro": "ALMIR GABRIEL",
-      "total": 2,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "ANGELIM",
       "total": 2,
       "total_2026": 0,
@@ -6667,6 +6292,13 @@
       "total_2026": 0,
       "confirmados": 0,
       "descartados": 1
+    },
+    {
+      "bairro": "APEU",
+      "total": 2,
+      "total_2026": 0,
+      "confirmados": 0,
+      "descartados": 2
     },
     {
       "bairro": "ARAPIRANGA",
@@ -6683,11 +6315,18 @@
       "descartados": 1
     },
     {
-      "bairro": "BENFICA",
+      "bairro": "AVIACAO",
+      "total": 2,
+      "total_2026": 0,
+      "confirmados": 2,
+      "descartados": 0
+    },
+    {
+      "bairro": "BELA VISTA",
       "total": 2,
       "total_2026": 0,
       "confirmados": 0,
-      "descartados": 1
+      "descartados": 0
     },
     {
       "bairro": "BOM PLANALTO",
@@ -6695,13 +6334,6 @@
       "total_2026": 0,
       "confirmados": 1,
       "descartados": 1
-    },
-    {
-      "bairro": "BOSQUE",
-      "total": 2,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 0
     },
     {
       "bairro": "CABANOS",
@@ -6732,11 +6364,11 @@
       "descartados": 2
     },
     {
-      "bairro": "CIDADE JARDIM",
+      "bairro": "CID NOVA VIII",
       "total": 2,
       "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 2
+      "confirmados": 1,
+      "descartados": 1
     },
     {
       "bairro": "CONJUNTO EDUARDO ANGELIN",
@@ -6781,13 +6413,6 @@
       "descartados": 1
     },
     {
-      "bairro": "CUBA",
-      "total": 2,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 2
-    },
-    {
       "bairro": "DA PAZ",
       "total": 2,
       "total_2026": 0,
@@ -6816,6 +6441,13 @@
       "descartados": 1
     },
     {
+      "bairro": "ESTARAS",
+      "total": 2,
+      "total_2026": 0,
+      "confirmados": 0,
+      "descartados": 0
+    },
+    {
       "bairro": "FAZENDAO",
       "total": 2,
       "total_2026": 0,
@@ -6827,13 +6459,6 @@
       "total": 2,
       "total_2026": 0,
       "confirmados": 2,
-      "descartados": 0
-    },
-    {
-      "bairro": "FRANCILANDIA",
-      "total": 2,
-      "total_2026": 0,
-      "confirmados": 1,
       "descartados": 0
     },
     {
@@ -6851,7 +6476,7 @@
       "descartados": 2
     },
     {
-      "bairro": "IRITUIA CENTRO",
+      "bairro": "JARDIM DAS ACACIAS",
       "total": 2,
       "total_2026": 0,
       "confirmados": 0,
@@ -6865,11 +6490,11 @@
       "descartados": 1
     },
     {
-      "bairro": "MAE DO RIO CENTRO",
+      "bairro": "MADRE TERESA",
       "total": 2,
       "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 0
+      "confirmados": 0,
+      "descartados": 1
     },
     {
       "bairro": "MEDICE",
@@ -6877,20 +6502,6 @@
       "total_2026": 0,
       "confirmados": 0,
       "descartados": 0
-    },
-    {
-      "bairro": "MURAJA",
-      "total": 2,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
-      "bairro": "Miramar",
-      "total": 2,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 2
     },
     {
       "bairro": "NAZ",
@@ -6919,6 +6530,13 @@
       "total_2026": 0,
       "confirmados": 1,
       "descartados": 1
+    },
+    {
+      "bairro": "NOVA VIDA",
+      "total": 2,
+      "total_2026": 0,
+      "confirmados": 1,
+      "descartados": 0
     },
     {
       "bairro": "NOVO PARAISO",
@@ -6956,27 +6574,6 @@
       "descartados": 2
     },
     {
-      "bairro": "QUATRO BOCAS CENTRO",
-      "total": 2,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 0
-    },
-    {
-      "bairro": "RAMAL SAO LOURENCO",
-      "total": 2,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 2
-    },
-    {
-      "bairro": "RENASCER COM CRISTO",
-      "total": 2,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 1
-    },
-    {
       "bairro": "SANTA HELENA",
       "total": 2,
       "total_2026": 0,
@@ -6991,18 +6588,18 @@
       "descartados": 0
     },
     {
-      "bairro": "SAO CRISTOVAO",
-      "total": 2,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "SAO PEDRO",
       "total": 2,
       "total_2026": 0,
       "confirmados": 0,
       "descartados": 0
+    },
+    {
+      "bairro": "TRIANGULO",
+      "total": 2,
+      "total_2026": 0,
+      "confirmados": 0,
+      "descartados": 2
     },
     {
       "bairro": "UMAR",
@@ -7012,14 +6609,7 @@
       "descartados": 1
     },
     {
-      "bairro": "UNIAO",
-      "total": 2,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 0
-    },
-    {
-      "bairro": "URIBOCA",
+      "bairro": "VILA PERMANENTE",
       "total": 2,
       "total_2026": 0,
       "confirmados": 0,
@@ -7027,13 +6617,6 @@
     },
     {
       "bairro": "ABADE",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
-      "bairro": "AGRO VILA MENDES JR  AGROPALMA",
       "total": 1,
       "total_2026": 0,
       "confirmados": 0,
@@ -7061,20 +6644,6 @@
       "descartados": 0
     },
     {
-      "bairro": "AGUA PARADA",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
-      "bairro": "AL",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "ALACIDE NUNES",
       "total": 1,
       "total_2026": 0,
@@ -7089,17 +6658,10 @@
       "descartados": 1
     },
     {
-      "bairro": "ALEGRERESEX MARCAETETAPERPA 0046000",
+      "bairro": "ALMIR GABRIEL",
       "total": 1,
       "total_2026": 0,
       "confirmados": 0,
-      "descartados": 1
-    },
-    {
-      "bairro": "ALEIXO",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 1,
       "descartados": 0
     },
     {
@@ -7115,13 +6677,6 @@
       "total_2026": 0,
       "confirmados": 0,
       "descartados": 0
-    },
-    {
-      "bairro": "ALTO RIO TIRIRICA",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
     },
     {
       "bairro": "ALTOS DO RIO DE ANAJAS",
@@ -7201,13 +6756,6 @@
       "descartados": 1
     },
     {
-      "bairro": "BACURI",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "BAIRRO CENTRO",
       "total": 1,
       "total_2026": 0,
@@ -7229,27 +6777,6 @@
       "descartados": 0
     },
     {
-      "bairro": "BAIRRO SANTO ANTONIO",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 0
-    },
-    {
-      "bairro": "BAIRRO TRES PODERES",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 0
-    },
-    {
-      "bairro": "BARCARENA",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "BARRACA",
       "total": 1,
       "total_2026": 0,
@@ -7264,13 +6791,6 @@
       "descartados": 1
     },
     {
-      "bairro": "BARRO DURO",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 0
-    },
-    {
       "bairro": "BEIJA FLOR",
       "total": 1,
       "total_2026": 0,
@@ -7283,6 +6803,13 @@
       "total_2026": 0,
       "confirmados": 0,
       "descartados": 0
+    },
+    {
+      "bairro": "BENFICA",
+      "total": 1,
+      "total_2026": 0,
+      "confirmados": 0,
+      "descartados": 1
     },
     {
       "bairro": "BERREIRO",
@@ -7334,6 +6861,13 @@
       "descartados": 0
     },
     {
+      "bairro": "BOSQUE",
+      "total": 1,
+      "total_2026": 0,
+      "confirmados": 0,
+      "descartados": 0
+    },
+    {
       "bairro": "CABAN",
       "total": 1,
       "total_2026": 0,
@@ -7369,13 +6903,6 @@
       "descartados": 1
     },
     {
-      "bairro": "CAMETA TAPERA",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 0
-    },
-    {
       "bairro": "CAMPINAS",
       "total": 1,
       "total_2026": 0,
@@ -7404,13 +6931,6 @@
       "descartados": 0
     },
     {
-      "bairro": "CAPITAO POCO CENTRO",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "CARAJAS",
       "total": 1,
       "total_2026": 0,
@@ -7419,13 +6939,6 @@
     },
     {
       "bairro": "CARANAZAL",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 0
-    },
-    {
-      "bairro": "CARAPAJO",
       "total": 1,
       "total_2026": 0,
       "confirmados": 1,
@@ -7453,20 +6966,6 @@
       "descartados": 0
     },
     {
-      "bairro": "CARNAPIJO",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 0
-    },
-    {
-      "bairro": "CASTAN",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 0
-    },
-    {
       "bairro": "CASTANHEIRA I",
       "total": 1,
       "total_2026": 0,
@@ -7488,24 +6987,10 @@
       "descartados": 0
     },
     {
-      "bairro": "CENTRO 13251I",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "CENTRO BREU BRANCO",
       "total": 1,
       "total_2026": 0,
       "confirmados": 0,
-      "descartados": 0
-    },
-    {
-      "bairro": "CENTRO DA FLORESTA",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 1,
       "descartados": 0
     },
     {
@@ -7558,13 +7043,6 @@
       "descartados": 1
     },
     {
-      "bairro": "CJ PEDRO TEIXEIRA",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 0
-    },
-    {
       "bairro": "COAB",
       "total": 1,
       "total_2026": 0,
@@ -7577,13 +7055,6 @@
       "total_2026": 0,
       "confirmados": 1,
       "descartados": 0
-    },
-    {
-      "bairro": "COICORA",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
     },
     {
       "bairro": "COL DO URAIM",
@@ -7607,13 +7078,6 @@
       "descartados": 0
     },
     {
-      "bairro": "COLONIA",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "COLONIA DO AMADO",
       "total": 1,
       "total_2026": 0,
@@ -7635,21 +7099,7 @@
       "descartados": 0
     },
     {
-      "bairro": "COMERCIAL",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "COND ALTO DE FLORES",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
-      "bairro": "CONJUNTO CEARA II",
       "total": 1,
       "total_2026": 0,
       "confirmados": 0,
@@ -7726,13 +7176,6 @@
       "descartados": 0
     },
     {
-      "bairro": "COROADO I",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 0
-    },
-    {
       "bairro": "COROATAZINHO 1",
       "total": 1,
       "total_2026": 0,
@@ -7796,6 +7239,13 @@
       "descartados": 0
     },
     {
+      "bairro": "DOM ARISTIDES",
+      "total": 1,
+      "total_2026": 0,
+      "confirmados": 1,
+      "descartados": 0
+    },
+    {
       "bairro": "DUQUE DE CAXIAS",
       "total": 1,
       "total_2026": 0,
@@ -7850,6 +7300,13 @@
       "total_2026": 0,
       "confirmados": 0,
       "descartados": 1
+    },
+    {
+      "bairro": "FRANCILANDIA",
+      "total": 1,
+      "total_2026": 0,
+      "confirmados": 0,
+      "descartados": 0
     },
     {
       "bairro": "FURO DAS MARINHAS",
@@ -7908,13 +7365,6 @@
       "descartados": 0
     },
     {
-      "bairro": "ICO",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "ICOARACY",
       "total": 1,
       "total_2026": 0,
@@ -7930,13 +7380,6 @@
     },
     {
       "bairro": "ICUI",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
-      "bairro": "ICUIGUAJARA",
       "total": 1,
       "total_2026": 0,
       "confirmados": 0,
@@ -7999,6 +7442,13 @@
       "descartados": 1
     },
     {
+      "bairro": "IRITUIA CENTRO",
+      "total": 1,
+      "total_2026": 0,
+      "confirmados": 0,
+      "descartados": 1
+    },
+    {
       "bairro": "JABAROCA",
       "total": 1,
       "total_2026": 0,
@@ -8020,13 +7470,6 @@
       "descartados": 1
     },
     {
-      "bairro": "JACAREQUARA",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 0
-    },
-    {
       "bairro": "JACAUA",
       "total": 1,
       "total_2026": 0,
@@ -8041,13 +7484,6 @@
       "descartados": 1
     },
     {
-      "bairro": "JARDIM BELA VISTA",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "JARDIM BOM PASTOR",
       "total": 1,
       "total_2026": 0,
@@ -8055,21 +7491,7 @@
       "descartados": 0
     },
     {
-      "bairro": "JARDIM COLORADO",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 0
-    },
-    {
       "bairro": "JARDIM IMPERADOR",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
-      "bairro": "JARDIM ITALIA",
       "total": 1,
       "total_2026": 0,
       "confirmados": 0,
@@ -8097,13 +7519,6 @@
       "descartados": 1
     },
     {
-      "bairro": "JEJU",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 0
-    },
-    {
       "bairro": "JUABA",
       "total": 1,
       "total_2026": 0,
@@ -8119,13 +7534,6 @@
     },
     {
       "bairro": "KM 14 VILA SAO FRANCISCO",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
-      "bairro": "KOBRASOL",
       "total": 1,
       "total_2026": 0,
       "confirmados": 0,
@@ -8202,27 +7610,6 @@
       "descartados": 0
     },
     {
-      "bairro": "MADENORTE",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 0
-    },
-    {
-      "bairro": "MAFRENSE",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 0
-    },
-    {
-      "bairro": "MAGAUARI",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "MAIAUATA",
       "total": 1,
       "total_2026": 0,
@@ -8235,13 +7622,6 @@
       "total_2026": 0,
       "confirmados": 0,
       "descartados": 1
-    },
-    {
-      "bairro": "MAR",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 0
     },
     {
       "bairro": "MARABA",
@@ -8265,25 +7645,11 @@
       "descartados": 0
     },
     {
-      "bairro": "MARACANA",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 0
-    },
-    {
       "bairro": "MARACO",
       "total": 1,
       "total_2026": 0,
       "confirmados": 0,
       "descartados": 1
-    },
-    {
-      "bairro": "MARANHAO",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 0
     },
     {
       "bairro": "MARANHENSE",
@@ -8349,13 +7715,6 @@
       "descartados": 0
     },
     {
-      "bairro": "MORADA DA PAZ",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 0
-    },
-    {
       "bairro": "MORADA NOVA",
       "total": 1,
       "total_2026": 0,
@@ -8398,24 +7757,17 @@
       "descartados": 1
     },
     {
-      "bairro": "MURICI",
+      "bairro": "MURAJA",
       "total": 1,
       "total_2026": 0,
       "confirmados": 0,
       "descartados": 0
     },
     {
-      "bairro": "MURUCI",
+      "bairro": "MURICI",
       "total": 1,
       "total_2026": 0,
       "confirmados": 0,
-      "descartados": 1
-    },
-    {
-      "bairro": "MUTA",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 1,
       "descartados": 0
     },
     {
@@ -8447,25 +7799,11 @@
       "descartados": 0
     },
     {
-      "bairro": "NOVA BRASILIA",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 0
-    },
-    {
       "bairro": "NOVA CANAA",
       "total": 1,
       "total_2026": 0,
       "confirmados": 0,
       "descartados": 1
-    },
-    {
-      "bairro": "NOVA CARAJAS",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 0
     },
     {
       "bairro": "NOVA CONQUISTA",
@@ -8496,13 +7834,6 @@
       "descartados": 0
     },
     {
-      "bairro": "NOVA VIDA CURUPERE 1",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "NOVO AMARANTE",
       "total": 1,
       "total_2026": 0,
@@ -8531,20 +7862,6 @@
       "descartados": 0
     },
     {
-      "bairro": "OUTROS",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 0
-    },
-    {
-      "bairro": "PAES DE CARVALHO",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "PALMEIRAS",
       "total": 1,
       "total_2026": 0,
@@ -8564,13 +7881,6 @@
       "total_2026": 0,
       "confirmados": 1,
       "descartados": 0
-    },
-    {
-      "bairro": "PARAISO DO NORTE",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
     },
     {
       "bairro": "PARK",
@@ -8620,13 +7930,6 @@
       "total_2026": 0,
       "confirmados": 0,
       "descartados": 1
-    },
-    {
-      "bairro": "PARQUE GUADALAJARA",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 0
     },
     {
       "bairro": "PARQUE GUAJARATOCANTINS",
@@ -8748,27 +8051,6 @@
       "descartados": 0
     },
     {
-      "bairro": "PORTELINHA",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 0
-    },
-    {
-      "bairro": "PORTO ALEGRE",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
-      "bairro": "PORTO GRANDE",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 1,
-      "descartados": 0
-    },
-    {
       "bairro": "PRAINHA",
       "total": 1,
       "total_2026": 0,
@@ -8804,13 +8086,6 @@
       "descartados": 1
     },
     {
-      "bairro": "PROMORAR",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "PROPIRA",
       "total": 1,
       "total_2026": 0,
@@ -8818,11 +8093,11 @@
       "descartados": 1
     },
     {
-      "bairro": "RAIMUNDO PINHEIRO",
+      "bairro": "QUATRO BOCAS CENTRO",
       "total": 1,
       "total_2026": 0,
       "confirmados": 0,
-      "descartados": 1
+      "descartados": 0
     },
     {
       "bairro": "RAIO DO SOL",
@@ -8832,7 +8107,21 @@
       "descartados": 1
     },
     {
+      "bairro": "RAMAL SAO LOURENCO",
+      "total": 1,
+      "total_2026": 0,
+      "confirmados": 0,
+      "descartados": 1
+    },
+    {
       "bairro": "RECANTO VERDE",
+      "total": 1,
+      "total_2026": 0,
+      "confirmados": 0,
+      "descartados": 1
+    },
+    {
+      "bairro": "RENASCER COM CRISTO",
       "total": 1,
       "total_2026": 0,
       "confirmados": 0,
@@ -8851,13 +8140,6 @@
       "total_2026": 0,
       "confirmados": 1,
       "descartados": 0
-    },
-    {
-      "bairro": "RESIDENCIAL PARQUE VERDE REISD EVALDO CUNHA",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
     },
     {
       "bairro": "RESIDENCIAL TURIUBA",
@@ -8958,13 +8240,6 @@
       "descartados": 0
     },
     {
-      "bairro": "SANTA LIDIA",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "SANTA TERESA",
       "total": 1,
       "total_2026": 0,
@@ -9000,21 +8275,14 @@
       "descartados": 1
     },
     {
-      "bairro": "SAO CRITOVAO",
+      "bairro": "SAO CRISTOVAO",
       "total": 1,
       "total_2026": 0,
       "confirmados": 0,
-      "descartados": 1
+      "descartados": 0
     },
     {
       "bairro": "SAO JOAO OUTEIRO",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
-      "bairro": "SAO LUIS CENTRO",
       "total": 1,
       "total_2026": 0,
       "confirmados": 0,
@@ -9056,13 +8324,6 @@
       "descartados": 1
     },
     {
-      "bairro": "SEM",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "SIIDERAL",
       "total": 1,
       "total_2026": 0,
@@ -9074,13 +8335,6 @@
       "total": 1,
       "total_2026": 0,
       "confirmados": 0,
-      "descartados": 0
-    },
-    {
-      "bairro": "TABOM",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 1,
       "descartados": 0
     },
     {
@@ -9119,13 +8373,6 @@
       "descartados": 0
     },
     {
-      "bairro": "TIJUCA",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "TUPERAMBA",
       "total": 1,
       "total_2026": 0,
@@ -9141,6 +8388,20 @@
     },
     {
       "bairro": "UAMRIZAL",
+      "total": 1,
+      "total_2026": 0,
+      "confirmados": 0,
+      "descartados": 1
+    },
+    {
+      "bairro": "UNIAO",
+      "total": 1,
+      "total_2026": 0,
+      "confirmados": 0,
+      "descartados": 0
+    },
+    {
+      "bairro": "URIBOCA",
       "total": 1,
       "total_2026": 0,
       "confirmados": 0,
@@ -9238,13 +8499,6 @@
       "descartados": 1
     },
     {
-      "bairro": "VILA PLANALTO",
-      "total": 1,
-      "total_2026": 0,
-      "confirmados": 0,
-      "descartados": 1
-    },
-    {
       "bairro": "ZITA CUNHA",
       "total": 1,
       "total_2026": 0,
@@ -9270,95 +8524,95 @@
     "2026": [
       {
         "faixa": "0-9",
-        "Feminino": 211,
-        "Masculino": 232
+        "Feminino": 215,
+        "Masculino": 246
       },
       {
         "faixa": "10-19",
-        "Feminino": 240,
-        "Masculino": 322
+        "Feminino": 251,
+        "Masculino": 330
       },
       {
         "faixa": "20-29",
-        "Feminino": 369,
-        "Masculino": 300
+        "Feminino": 389,
+        "Masculino": 319
       },
       {
         "faixa": "30-39",
-        "Feminino": 261,
-        "Masculino": 241
+        "Feminino": 285,
+        "Masculino": 249
       },
       {
         "faixa": "40-49",
-        "Feminino": 247,
-        "Masculino": 148
+        "Feminino": 260,
+        "Masculino": 156
       },
       {
         "faixa": "50-59",
-        "Feminino": 199,
-        "Masculino": 119
+        "Feminino": 205,
+        "Masculino": 127
       },
       {
         "faixa": "60-69",
-        "Feminino": 103,
-        "Masculino": 85
+        "Feminino": 108,
+        "Masculino": 91
       },
       {
         "faixa": "70-79",
-        "Feminino": 34,
-        "Masculino": 15
+        "Feminino": 35,
+        "Masculino": 16
       },
       {
         "faixa": "80+",
         "Feminino": 21,
-        "Masculino": 14
+        "Masculino": 15
       }
     ],
     "2025": [
       {
         "faixa": "0-9",
-        "Feminino": 235,
-        "Masculino": 231
+        "Feminino": 1,
+        "Masculino": 2
       },
       {
         "faixa": "10-19",
-        "Feminino": 196,
-        "Masculino": 284
+        "Feminino": 2,
+        "Masculino": 1
       },
       {
         "faixa": "20-29",
-        "Feminino": 307,
-        "Masculino": 256
+        "Feminino": 1,
+        "Masculino": 1
       },
       {
         "faixa": "30-39",
-        "Feminino": 285,
-        "Masculino": 178
+        "Feminino": 1,
+        "Masculino": 4
       },
       {
         "faixa": "40-49",
-        "Feminino": 272,
-        "Masculino": 160
+        "Feminino": 3,
+        "Masculino": 0
       },
       {
         "faixa": "50-59",
-        "Feminino": 219,
-        "Masculino": 106
+        "Feminino": 1,
+        "Masculino": 2
       },
       {
         "faixa": "60-69",
-        "Feminino": 104,
-        "Masculino": 69
+        "Feminino": 0,
+        "Masculino": 0
       },
       {
         "faixa": "70-79",
-        "Feminino": 37,
-        "Masculino": 42
+        "Feminino": 1,
+        "Masculino": 2
       },
       {
         "faixa": "80+",
-        "Feminino": 14,
-        "Masculino": 13
+        "Feminino": 0,
+        "Masculino": 0
       }
     ],
     "2024": [
@@ -9881,48 +9135,48 @@
     "TODOS": [
       {
         "faixa": "0-9",
-        "Feminino": 1298,
-        "Masculino": 1386
+        "Feminino": 1068,
+        "Masculino": 1171
       },
       {
         "faixa": "10-19",
-        "Feminino": 2007,
-        "Masculino": 2288
+        "Feminino": 1824,
+        "Masculino": 2013
       },
       {
         "faixa": "20-29",
-        "Feminino": 3037,
-        "Masculino": 2213
+        "Feminino": 2751,
+        "Masculino": 1977
       },
       {
         "faixa": "30-39",
-        "Feminino": 2888,
-        "Masculino": 1774
+        "Feminino": 2628,
+        "Masculino": 1608
       },
       {
         "faixa": "40-49",
-        "Feminino": 2689,
-        "Masculino": 1463
+        "Feminino": 2433,
+        "Masculino": 1311
       },
       {
         "faixa": "50-59",
-        "Feminino": 2146,
-        "Masculino": 1032
+        "Feminino": 1934,
+        "Masculino": 936
       },
       {
         "faixa": "60-69",
-        "Feminino": 1157,
-        "Masculino": 657
+        "Feminino": 1058,
+        "Masculino": 594
       },
       {
         "faixa": "70-79",
-        "Feminino": 439,
-        "Masculino": 274
+        "Feminino": 404,
+        "Masculino": 235
       },
       {
         "faixa": "80+",
-        "Feminino": 168,
-        "Masculino": 82
+        "Feminino": 154,
+        "Masculino": 70
       }
     ]
   },
@@ -9930,53 +9184,41 @@
     "2026": [
       {
         "raca": "Parda",
-        "total": 2194
+        "total": 2299
       },
       {
         "raca": "Ignorado/Sem Info",
-        "total": 456
+        "total": 473
       },
       {
         "raca": "Branca",
-        "total": 401
+        "total": 426
       },
       {
         "raca": "Preta",
-        "total": 169
+        "total": 179
       },
       {
         "raca": "Amarela",
-        "total": 24
+        "total": 25
       },
       {
         "raca": "Indígena",
-        "total": 12
+        "total": 13
       }
     ],
     "2025": [
       {
         "raca": "Parda",
-        "total": 1891
+        "total": 14
       },
       {
         "raca": "Ignorado/Sem Info",
-        "total": 624
-      },
-      {
-        "raca": "Branca",
-        "total": 444
+        "total": 6
       },
       {
         "raca": "Preta",
-        "total": 162
-      },
-      {
-        "raca": "Amarela",
-        "total": 23
-      },
-      {
-        "raca": "Indígena",
-        "total": 15
+        "total": 2
       }
     ],
     "2024": [
@@ -10248,27 +9490,27 @@
     "TODOS": [
       {
         "raca": "Parda",
-        "total": 16335
+        "total": 14563
       },
       {
         "raca": "Ignorado/Sem Info",
-        "total": 5028
+        "total": 4427
       },
       {
         "raca": "Branca",
-        "total": 4600
+        "total": 4181
       },
       {
         "raca": "Preta",
-        "total": 1432
+        "total": 1282
       },
       {
         "raca": "Amarela",
-        "total": 169
+        "total": 147
       },
       {
         "raca": "Indígena",
-        "total": 96
+        "total": 82
       }
     ]
   },
@@ -10276,29 +9518,29 @@
     "2026": [
       {
         "criterio": "Clínico-Epidemiológico",
-        "total": 1737
+        "total": 1845
       },
       {
         "criterio": "Laboratorial",
-        "total": 1083
+        "total": 1184
       },
       {
         "criterio": "Em Investigação",
-        "total": 436
+        "total": 386
       }
     ],
     "2025": [
       {
-        "criterio": "Laboratorial",
-        "total": 1715
+        "criterio": "Clínico-Epidemiológico",
+        "total": 16
       },
       {
-        "criterio": "Clínico-Epidemiológico",
-        "total": 1306
+        "criterio": "Laboratorial",
+        "total": 5
       },
       {
         "criterio": "Em Investigação",
-        "total": 138
+        "total": 1
       }
     ],
     "2024": [
@@ -10450,143 +9692,143 @@
     "TODOS": [
       {
         "criterio": "Laboratorial",
-        "total": 19196
+        "total": 17587
       },
       {
         "criterio": "Clínico-Epidemiológico",
-        "total": 6671
+        "total": 5489
       },
       {
         "criterio": "Em Investigação",
-        "total": 1793
+        "total": 1606
       }
     ]
   },
   "ranking_unidades": [
     {
-      "unidade": "DEVS DEPARTAMENTO DE VIGILANCIA EM SAUDE SESMA",
-      "total": 9775,
-      "total_2026": 429
+      "unidade": "HOSPITAL RIO MAR",
+      "total": 1343,
+      "total_2026": 459
     },
     {
-      "unidade": "HOSPITAL RIO MAR",
-      "total": 1563,
-      "total_2026": 429
+      "unidade": "DEVS DEPARTAMENTO DE VIGILANCIA EM SAUDE SESMA",
+      "total": 9082,
+      "total_2026": 452
     },
     {
       "unidade": "HOSPITAL PORTO DIAS",
-      "total": 1863,
-      "total_2026": 370
+      "total": 1585,
+      "total_2026": 378
     },
     {
       "unidade": "HOSPITAL REGIONAL DR ABELARDO SANTOS",
-      "total": 954,
-      "total_2026": 353
+      "total": 582,
+      "total_2026": 368
     },
     {
       "unidade": "HOSPITAL PRONTO SOCORRO MUNICIPAL MARIO PINOTTI",
-      "total": 928,
-      "total_2026": 249
+      "total": 771,
+      "total_2026": 260
     },
     {
       "unidade": "HPSM DR HUMBERTO MARADEI PEREIRA",
-      "total": 484,
-      "total_2026": 174
+      "total": 412,
+      "total_2026": 175
     },
     {
       "unidade": "HOSPITAL MUNICIPAL DE MOSQUEIRO",
-      "total": 472,
-      "total_2026": 147
+      "total": 419,
+      "total_2026": 160
     },
     {
       "unidade": "UPA DAGUA I",
-      "total": 349,
-      "total_2026": 132
+      "total": 317,
+      "total_2026": 137
     },
     {
       "unidade": "0000156",
-      "total": 292,
-      "total_2026": 79
+      "total": 238,
+      "total_2026": 85
     },
     {
       "unidade": "UPA DAICO",
-      "total": 868,
-      "total_2026": 73
+      "total": 664,
+      "total_2026": 74
     },
     {
       "unidade": "UPA JURUNAS",
-      "total": 143,
-      "total_2026": 64
+      "total": 134,
+      "total_2026": 66
     },
     {
       "unidade": "HOSPITAL UNIMED PRIME",
-      "total": 217,
+      "total": 112,
+      "total_2026": 65
+    },
+    {
+      "unidade": "HOSPITAL AMAZONIA",
+      "total": 91,
       "total_2026": 62
     },
     {
       "unidade": "UPA MARAMBAIA",
-      "total": 126,
-      "total_2026": 57
-    },
-    {
-      "unidade": "HOSPITAL AMAZONIA",
-      "total": 158,
-      "total_2026": 56
+      "total": 100,
+      "total_2026": 60
     },
     {
       "unidade": "HOSPITAL LAYR MAIA",
       "total": 68,
-      "total_2026": 55
+      "total_2026": 59
     },
     {
       "unidade": "0000198",
-      "total": 72,
+      "total": 60,
       "total_2026": 53
     },
     {
       "unidade": "UPA 24 HORAS TIPO III DOM HELDER CAMARA",
-      "total": 100,
+      "total": 90,
       "total_2026": 42
     },
     {
       "unidade": "UNIDADE MUNICIPAL DE SAUDE OUTEIRO",
-      "total": 43,
-      "total_2026": 40
+      "total": 41,
+      "total_2026": 41
     },
     {
       "unidade": "HPSM DO BENGUI DR ROBERTO MACEDO",
-      "total": 46,
+      "total": 37,
       "total_2026": 37
     },
     {
       "unidade": "HOSPITAL UNIVERSITARIO JOAO DE BARROS BARRETO",
-      "total": 417,
-      "total_2026": 25
+      "total": 393,
+      "total_2026": 27
     },
     {
       "unidade": "HOSPITAL ADVENTISTA DE BELEM",
-      "total": 235,
-      "total_2026": 24
+      "total": 192,
+      "total_2026": 25
     },
     {
       "unidade": "9387137",
-      "total": 29,
-      "total_2026": 22
+      "total": 27,
+      "total_2026": 24
     },
     {
       "unidade": "UPA DASAC",
-      "total": 529,
-      "total_2026": 16
+      "total": 348,
+      "total_2026": 18
     },
     {
-      "unidade": "INSTITUTO EVANDRO CHAGAS IEC",
-      "total": 689,
-      "total_2026": 14
+      "unidade": "UNIDADE MUNICIPAL DE SAUDE DE ICOARACI",
+      "total": 369,
+      "total_2026": 17
     },
     {
       "unidade": "HOSPITAL ABELARDO SANTOS",
-      "total": 1225,
-      "total_2026": 13
+      "total": 1164,
+      "total_2026": 15
     }
   ]
 }
