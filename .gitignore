@@ -80,3 +80,6 @@ rsconnect/
 rsconnect-python/
 *.secret
 
+
+# Tabela pública de população (IBGE) usada no cálculo de incidência
+!config/populacao_belem.csv

@@ -2129,8 +2129,11 @@ server <- function(input, output, session) {
         return()
       }
       
-      if (file.exists("atualizar_dados.R")) {
-        system2("Rscript", args = "atualizar_dados.R", stdout = TRUE, stderr = TRUE)
+      if (file.exists("atualizar_painel.R")) {
+        saida <- suppressWarnings(system2("Rscript", args = "atualizar_painel.R", stdout = TRUE, stderr = TRUE))
+        if (!is.null(attr(saida, "status")) && attr(saida, "status") != 0) {
+          stop(paste(tail(saida, 5), collapse = " "))
+        }
       }
       
       removeNotification("msg_proc_dados")
@@ -2151,7 +2154,7 @@ server <- function(input, output, session) {
           tags$br(),
           paste0("Total consolidado de notificações: ", format_num(nrow(HISTORICO_BASE)), " registros.")
         ),
-        tags$p("O laudo da auditoria de qualidade foi registrado em 'relatorio_auditoria_dados.md'."),
+        tags$p("O resumo e os alertas de qualidade foram registrados em 'relatorio_atualizacao.md'."),
         easyClose = TRUE,
         footer = modalButton("OK")
       ))

@@ -28,7 +28,10 @@ arquivos_www <- list.files("www", full.names = TRUE)
 arquivos_deploy <- c(
   "dengue.R",
   "app.R",
-  "dados_historico_dengue.rds",
+  # ATENÇÃO (LGPD): a base com registros individuais (dados_historico_dengue.rds)
+  # NUNCA deve ser enviada ao shinyapps.io, que é um servidor de terceiros.
+  # Publicado assim, o painel Shiny roda em Modo Demonstração (dados sintéticos).
+  # A versão pública oficial é o site do GitHub Pages (index.html).
   "dados_historico_dengue_exemplo.rds",
   "mapa_bairros_belem.rds",
   "mapa_distritos_belem.rds",
@@ -40,6 +43,9 @@ arquivos_deploy <- c(
 
 # Filtra apenas os arquivos que existem
 arquivos_existentes <- arquivos_deploy[file.exists(arquivos_deploy)]
+if (any(grepl("dados_historico_dengue\\.rds$|\\.dbf$|\\.dbc$|dados/", arquivos_existentes, ignore.case = TRUE))) {
+  stop("Publicação bloqueada: há microdados na lista de arquivos.")
+}
 
 sucesso <- FALSE
 tentativas <- 3

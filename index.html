@@ -15,20 +15,20 @@
 
   <!-- Metatags Open Graph (OG) para Compartilhamento em WhatsApp, Telegram e Redes Sociais -->
   <meta property="og:title" content="Painel Epidemiológico da Dengue — Belém / SESMA / CIEVS">
-  <meta property="og:description" content="Sistema Oficial de Vigilância Epidemiológica da Dengue em Belém. Monitoramento de 2026, canal endêmico e análise por bairros.">
+  <meta property="og:description" content="Sistema Oficial de Vigilância Epidemiológica da Dengue em Belém. Casos prováveis, incidência, canal endêmico e análise por bairros.">
   <meta property="og:image" content="https://raw.githubusercontent.com/cievsbelem/painel-dengue-belem/main/www/card_compartilhamento.png">
   <meta property="og:image:secure_url" content="https://raw.githubusercontent.com/cievsbelem/painel-dengue-belem/main/www/card_compartilhamento.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:url" content="https://cievsbelem.shinyapps.io/painel-dengue-belem/">
+  <meta property="og:url" content="https://cievsbelem.github.io/painel-dengue-belem/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CIEVS Belém — Vigilância Epidemiológica">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Painel Epidemiológico da Dengue — Belém / SESMA / CIEVS">
-  <meta name="twitter:description" content="Sistema Oficial de Vigilância Epidemiológica da Dengue em Belém. Monitoramento de 2026, canal endêmico e análise por bairros.">
+  <meta name="twitter:description" content="Sistema Oficial de Vigilância Epidemiológica da Dengue em Belém. Casos prováveis, incidência, canal endêmico e análise por bairros.">
   <meta name="twitter:image" content="https://raw.githubusercontent.com/cievsbelem/painel-dengue-belem/main/www/card_compartilhamento.png">
   
   <!-- Fontes Oficiais e Estilos -->
@@ -262,7 +262,7 @@
     </div>
     <div class="d-none d-md-flex align-items-center gap-2">
       <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill fw-bold">
-        <i class="bi bi-shield-check me-1"></i> Dados Oficiais SINAN &bull; LGPD Compliant
+        <i class="bi bi-shield-check me-1"></i> Fonte: SINAN &bull; Dados preliminares
       </span>
     </div>
   </header>
@@ -283,7 +283,7 @@
           <i class="bi bi-calendar3 me-1"></i> Ano Epidemiológico:
         </label>
         <select id="select-ano" class="form-select form-select-sm fw-bold border-primary shadow-none">
-          <option value="2026" selected>2026 (Ano Vigente)</option>
+          <option value="" selected>Carregando...</option>
         </select>
         <small class="text-muted" style="font-size: 0.7rem;">Altera indicadores, curvas e análises demográficas.</small>
       </div>
@@ -300,13 +300,20 @@
           <span class="fw-bold text-dark" id="meta-data-atualizacao">--/--/----</span>
         </div>
         <div class="d-flex justify-content-between small text-muted mb-1">
-          <span>Total Notificações:</span>
-          <span class="fw-bold text-primary" id="meta-total-notif">--</span>
+          <span>Dados até:</span>
+          <span class="fw-bold text-dark" id="meta-data-extracao">--/--/----</span>
         </div>
         <div class="d-flex justify-content-between small text-muted">
-          <span>Pop. Belém (IBGE):</span>
-          <span class="fw-bold text-dark">1.303.403 hab.</span>
+          <span>População (<span id="meta-pop-ano">----</span>):</span>
+          <span class="fw-bold text-dark" id="meta-populacao">--</span>
         </div>
+      </div>
+
+      <!-- Notas metodológicas -->
+      <div class="card border-0 p-3 mb-3" style="border-radius: 8px; background:#EFF6FF;">
+        <div class="fw-bold text-dark small mb-1"><i class="bi bi-journal-text text-primary me-1"></i> Como ler os dados</div>
+        <ul id="meta-notas" class="mb-0 ps-3 text-muted" style="font-size: 0.72rem; line-height: 1.35;"></ul>
+        <div id="meta-nao-residentes" class="text-muted mt-2" style="font-size: 0.72rem;"></div>
       </div>
 
       <!-- Caixa de Status Verde -->
@@ -339,21 +346,21 @@
             <div class="kpi-card kpi-blue">
               <span class="kpi-label">Notificados</span>
               <h3 class="kpi-value" id="kpi-notificados">0</h3>
-              <span class="kpi-subtext">Total no período</span>
+              <span class="kpi-subtext">Residentes em Belém</span>
             </div>
           </div>
           <div class="col-6 col-md-4 col-xl">
             <div class="kpi-card kpi-cyan">
               <span class="kpi-label">Casos Prováveis</span>
               <h3 class="kpi-value text-info" id="kpi-provaveis">0</h3>
-              <span class="kpi-subtext">Notif. − Descartados</span>
+              <span class="kpi-subtext">Notificados exceto descartados</span>
             </div>
           </div>
           <div class="col-6 col-md-4 col-xl">
             <div class="kpi-card kpi-green">
               <span class="kpi-label">Confirmados</span>
               <h3 class="kpi-value text-success" id="kpi-confirmados">0</h3>
-              <span class="kpi-subtext">Crit. Lab. ou Clínico</span>
+              <span class="kpi-subtext" id="kpi-gravidade">Sinais de alarme: 0 &bull; Graves: 0</span>
             </div>
           </div>
           <div class="col-6 col-md-4 col-xl">
@@ -367,19 +374,19 @@
             <div class="kpi-card kpi-amber">
               <span class="kpi-label">Em Investigação</span>
               <h3 class="kpi-value text-warning" id="kpi-investigacao">0</h3>
-              <span class="kpi-subtext">Aguardando laudo</span>
+              <span class="kpi-subtext" id="kpi-inconclusivos">Inconclusivos: 0</span>
             </div>
           </div>
           <div class="col-6 col-md-4 col-xl">
             <div class="kpi-card kpi-purple">
               <span class="kpi-label">Incidência /100k</span>
               <h3 class="kpi-value text-primary" id="kpi-incidencia">0,0</h3>
-              <span class="kpi-subtext">Casos conf. / pop.</span>
+              <span class="kpi-subtext">Casos prováveis / população</span>
             </div>
           </div>
           <div class="col-6 col-md-4 col-xl">
             <div class="kpi-card kpi-red">
-              <span class="kpi-label">Óbitos Confirmados</span>
+              <span class="kpi-label">Óbitos por Dengue</span>
               <h3 class="kpi-value text-danger" id="kpi-obitos">0</h3>
               <span class="kpi-subtext" id="kpi-letalidade">Letalidade: 0,00%</span>
             </div>
@@ -424,9 +431,9 @@
               <div class="dashboard-card-header">
                 <div>
                   <h2 class="dashboard-card-title">
-                    <i class="bi bi-bar-chart-line-fill"></i> Curva Epidêmica Semanal (Notificados vs Confirmados)
+                    <i class="bi bi-bar-chart-line-fill"></i> Curva Epidêmica Semanal (Casos Prováveis e Confirmados)
                   </h2>
-                  <small class="text-muted">Distribuição temporal por Semana Epidemiológica (SE 1 a SE 53)</small>
+                  <small class="text-muted">Residentes em Belém, por semana epidemiológica de início dos sintomas. A faixa cinza marca as semanas ainda sujeitas a revisão.</small>
                 </div>
                 <span class="badge bg-light text-primary border px-2 py-1 small fw-bold">Plotly Interativo</span>
               </div>
@@ -440,10 +447,10 @@
               <div class="dashboard-card-header">
                 <div>
                   <h2 class="dashboard-card-title text-danger">
-                    <i class="bi bi-graph-up-arrow"></i> Diagrama de Controle Oficial (Canal Endêmico Municipal — 2026)
+                    <i class="bi bi-graph-up-arrow"></i> Diagrama de Controle (Canal Endêmico Municipal — <span id="canal-ano">----</span>)
                   </h2>
                   <small class="text-muted">
-                    Série Histórica Não Epidêmica: 2015 a 2019, 2022 e 2023 | Limite Superior: Média + 1,96 &times; DP
+                    <span id="canal-subtitulo">Casos prováveis de residentes por SE de início dos sintomas</span>
                   </small>
                 </div>
                 <span class="badge bg-warning-subtle text-warning-emphasis border border-warning px-2 py-1 fw-bold">Monitoramento Epidemiológico</span>
@@ -459,7 +466,7 @@
                 <div class="dashboard-card mb-0 h-100">
                   <div class="dashboard-card-header">
                     <h2 class="dashboard-card-title">
-                      <i class="bi bi-map-fill"></i> Mapa Coroplético de Casos por Bairros de Belém
+                      <i class="bi bi-map-fill"></i> Casos Prováveis por Bairro de Residência (<span id="mapa-ano">----</span>)
                     </h2>
                     <span class="badge bg-light text-muted border">Malha Cartográfica Oficial</span>
                   </div>
@@ -477,13 +484,14 @@
                     <input type="text" id="busca-bairro" class="form-control form-control-sm" placeholder="Buscar bairro...">
                   </div>
                   <div class="table-scrollable">
+                    <small class="text-muted d-block mb-1" id="bairros-nao-mapeados"></small>
                     <table class="table table-sm table-hover align-middle mb-0">
                       <thead class="table-light sticky-top">
                         <tr>
                           <th>#</th>
                           <th>Bairro</th>
-                          <th class="text-end">2026</th>
-                          <th class="text-end">Total</th>
+                          <th class="text-end">Prováveis</th>
+                          <th class="text-end" title="Casos prováveis por 100 mil habitantes (população do bairro, Censo 2022)">Incid./100 mil</th>
                         </tr>
                       </thead>
                       <tbody id="tbody-bairros"></tbody>
@@ -501,9 +509,9 @@
                 <div class="dashboard-card mb-0 h-100">
                   <div class="dashboard-card-header">
                     <h2 class="dashboard-card-title">
-                      <i class="bi bi-people"></i> Pirâmide Etária por Sexo
+                      <i class="bi bi-people"></i> Casos Prováveis por Faixa Etária e Sexo
                     </h2>
-                    <span class="badge bg-light text-muted border">Faixas Etárias Decenais</span>
+                    <span class="badge bg-light text-muted border">Ano selecionado</span>
                   </div>
                   <div id="plot-piramide" style="height: 420px; width: 100%;"></div>
                 </div>
@@ -512,7 +520,7 @@
                 <div class="dashboard-card mb-0 h-100">
                   <div class="dashboard-card-header">
                     <h2 class="dashboard-card-title">
-                      <i class="bi bi-pie-chart"></i> Distribuição por Raça/Cor
+                      <i class="bi bi-pie-chart"></i> Casos Prováveis por Raça/Cor
                     </h2>
                   </div>
                   <div id="plot-raca" style="height: 420px; width: 100%;"></div>
@@ -528,7 +536,7 @@
                 <div class="dashboard-card mb-0 h-100">
                   <div class="dashboard-card-header">
                     <h2 class="dashboard-card-title">
-                      <i class="bi bi-building"></i> Principais Estabelecimentos Notificadores (CNES)
+                      <i class="bi bi-building"></i> Principais Unidades Notificadoras (<span id="ranking-ano">----</span>)
                     </h2>
                     <span class="badge bg-light text-muted border">Hospitais, UPAs e UBS</span>
                   </div>
@@ -538,8 +546,7 @@
                         <tr>
                           <th>Posição</th>
                           <th>Unidade Notificadora</th>
-                          <th class="text-end">2026</th>
-                          <th class="text-end">Total</th>
+                          <th class="text-end">Notificações</th>
                         </tr>
                       </thead>
                       <tbody id="tbody-unidades"></tbody>
@@ -551,10 +558,26 @@
                 <div class="dashboard-card mb-0 h-100">
                   <div class="dashboard-card-header">
                     <h2 class="dashboard-card-title">
-                      <i class="bi bi-clipboard2-pulse"></i> Critério de Confirmação
+                      <i class="bi bi-clipboard2-pulse"></i> Critério de Confirmação (confirmados)
                     </h2>
                   </div>
                   <div id="plot-criterio" style="height: 420px; width: 100%;"></div>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="dashboard-card mb-0 h-100">
+                  <div class="dashboard-card-header">
+                    <h2 class="dashboard-card-title"><i class="bi bi-heart-pulse"></i> Classificação dos Casos Confirmados</h2>
+                  </div>
+                  <div id="plot-gravidade" style="height: 340px; width: 100%;"></div>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="dashboard-card mb-0 h-100">
+                  <div class="dashboard-card-header">
+                    <h2 class="dashboard-card-title"><i class="bi bi-check2-square"></i> Qualidade da Vigilância (<span id="qualidade-ano">----</span>)</h2>
+                  </div>
+                  <table class="table table-sm align-middle mb-0"><tbody id="tbody-qualidade"></tbody></table>
                 </div>
               </div>
             </div>
@@ -579,7 +602,7 @@
             Centro de Informações Estratégicas em Vigilância em Saúde (CIEVS) &bull; SINAN Dengue
           </p>
           <p class="m-0 text-muted" style="font-size: 0.72rem;">
-            <b>Conformidade LGPD:</b> Disponibilização exclusiva de indicadores e microdados agregados para vigilância em saúde (Lei nº 13.709/2018).
+            <b>Conformidade LGPD:</b> Disponibilização exclusiva de indicadores agregados, sem dados individuais (Lei nº 13.709/2018).
           </p>
         </div>
         <div class="col-md-4 text-md-end mt-2 mt-md-0">
@@ -591,6 +614,6 @@
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="app.js?v=2.1"></script>
+  <script src="app.js?v=3.0"></script>
 </body>
 </html>
