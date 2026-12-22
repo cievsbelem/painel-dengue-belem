@@ -211,7 +211,7 @@ function inicializar() {
     btn.addEventListener('shown.bs.tab', e => {
       const alvo = document.querySelector(e.target.getAttribute('data-bs-target'));
       alvo.querySelectorAll('.js-plotly-plot').forEach(el => Plotly.Plots.resize(el));
-      if (alvo.id === 'tab-espacial' && MAPA) setTimeout(() => MAPA.invalidateSize(), 50);
+      if (alvo.id === 'tab-espacial' && MAPA) setTimeout(() => { MAPA.invalidateSize(); if (CAMADA_ENQUADRADA === null) enquadrarMapa(); }, 50);
     });
   });
 
@@ -321,12 +321,23 @@ function quebras(valores) {
   return [...new Set(q)];
 }
 
+let CAMADA_ENQUADRADA = null;
+// Enquadra o mapa nos polígonos da camada atual (só quando o mapa está visível).
+function enquadrarMapa() {
+  if (!MAPA) return;
+  const el = document.getElementById("mapa-belem");
+  if (!el || el.clientWidth === 0) return;
+  const camada = document.getElementById("mapa-camada").value;
+  const geo = camada === "distritos" ? GEO_DISTRITOS : GEO_BAIRROS;
+  if (!geo) return;
+  const lim = L.geoJson(geo).getBounds();
+  if (lim.isValid()) { MAPA.fitBounds(lim, { padding: [12, 12] }); CAMADA_ENQUADRADA = camada; }
+}
 function inicializarMapa() {
   if (!document.getElementById("mapa-belem")) return;
-  MAPA = L.map("mapa-belem", { zoomControl: true, scrollWheelZoom: true }).setView([-1.33, -48.45], 10);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-    maxZoom: 18, attribution: "&copy; OpenStreetMap &copy; CARTO"
-  }).addTo(MAPA);
+  MAPA = L.map("mapa-belem", { zoomControl: true, scrollWheelZoom: true, zoomSnap: 0.25 }).setView([-1.33, -48.45], 10);
+  // Sem mapa de base: só os polígonos dos bairros/distritos sobre fundo branco.
+  MAPA.attributionControl.setPrefix(false);
 }
 
 function atualizarMapa() {
@@ -362,7 +373,7 @@ function atualizarMapa() {
   };
 
   if (tipo === "calor" && typeof L.heatLayer === "function") {
-    const contorno = L.geoJson(geo, { style: { color: "#64748B", weight: 0.8, fillOpacity: 0.03 },
+    const contorno = L.geoJson(geo, { style: { color: "#64748B", weight: 0.8, fillColor: "#F1F5F9", fillOpacity: 0.6 },
       onEachFeature: (f, layer) => layer.bindTooltip(tooltip(f, porNome[chaveGeo(f)]), { sticky: true }) });
     const maxV = Math.max(1, ...dados.map(valor));
     const pontos = [];
@@ -388,6 +399,7 @@ function atualizarMapa() {
     LEGENDA.addTo(MAPA);
     setTxt("mapa-rodape", `Mapa coroplético: ${ROTULO_METRICA[metrica].toLowerCase()} por ${camada === "distritos" ? "distrito administrativo" : "bairro"} (faixas por quantis).`);
   }
+  if (CAMADA_ENQUADRADA !== camada) enquadrarMapa();
   setTxt("mapa-anos", rotuloAnos());
 }
 
