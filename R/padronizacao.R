@@ -63,9 +63,18 @@ carregar_bairros_oficiais <- function(caminho = "bairros_belem.geojson") {
     bairro = as.character(p$nm_bairro),
     distrito = as.character(p$sigla_distrito),
     populacao = as.numeric(p$populacao_total),
+    domicilios = if (!is.null(p$domicilios)) as.numeric(p$domicilios) else NA_real_,
     chave = normalizar_texto(p$nm_bairro),
     stringsAsFactors = FALSE
   )
+}
+
+carregar_distritos <- function(caminho = "distritos_belem.geojson") {
+  if (!file.exists(caminho)) return(NULL)
+  p <- jsonlite::fromJSON(caminho)$features$properties
+  data.frame(sigla = p$sigla, nome = p$nome, qtd_bairros = p$qtd_bairros,
+             populacao = as.numeric(p$populacao), domicilios = as.numeric(p$domicilios),
+             stringsAsFactors = FALSE)
 }
 
 mapear_bairro <- function(nomes, bairros_oficiais) {

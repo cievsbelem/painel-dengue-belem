@@ -65,7 +65,8 @@ calc_piramide <- function(d) {
   )
 }
 
-gerar_indicadores <- function(base, pop_tab, bairros_oficiais, cfg, data_extracao) {
+gerar_indicadores <- function(base, pop_tab, bairros_oficiais, cfg, data_extracao,
+                              distritos = NULL, notif_estab = NULL) {
   res <- base[base$residente & !is.na(base$ano_ref), ]
   pop_de <- function(a) { p <- pop_tab$populacao[pop_tab$ano == a]; if (length(p)) p[1] else NA }
 
@@ -76,6 +77,8 @@ gerar_indicadores <- function(base, pop_tab, bairros_oficiais, cfg, data_extraca
 
   kpis <- list(); serie <- list(); piramide <- list(); raca <- list()
   criterio <- list(); gravidade <- list(); bairros <- list(); nao_mapeados <- list()
+  sexo <- list(); classificacao <- list(); evolucao <- list(); sorotipo <- list()
+  distr <- list(); mensal <- list(); unidades <- list()
 
   for (a in anos) {
     k <- as.character(a)
@@ -97,11 +100,52 @@ gerar_indicadores <- function(base, pop_tab, bairros_oficiais, cfg, data_extraca
     criterio[[k]] <- contar(da$criterio[da$classificacao == "Confirmado"], "criterio")
     gravidade[[k]] <- contar(da$gravidade[!is.na(da$gravidade)], "gravidade")
 
-    b <- bairros_oficiais[, c("bairro", "distrito", "populacao")]
+    b <- bairros_oficiais[, c("bairro", "distrito", "populacao", "domicilios")]
     b$notificados <- as.integer(table(factor(da$bairro, levels = b$bairro)))
     b$provaveis   <- as.integer(table(factor(pa$bairro, levels = b$bairro)))
+    b$confirmados <- as.integer(table(factor(da$bairro[da$classificacao == "Confirmado"], levels = b$bairro)))
+    b$obitos      <- as.integer(table(factor(da$bairro[da$obito_dengue], levels = b$bairro)))
     b$incidencia  <- ifelse(b$populacao > 0, round(b$provaveis / b$populacao * 1e5, 1), NA)
+    b$letalidade  <- ifelse(b$provaveis > 0, round(b$obitos / b$provaveis * 100, 2), 0)
     bairros[[k]] <- b[order(-b$provaveis, b$bairro), ]
+
+    if (!is.null(distritos)) {
+      dd <- distritos
+      soma <- function(col) as.integer(sapply(dd$sigla, function(sg) sum(b[[col]][b$distrito %in% sg])))
+      dd$notificados <- soma("notificados"); dd$provaveis <- soma("provaveis")
+      dd$confirmados <- soma("confirmados"); dd$obitos <- soma("obitos")
+      dd$incidencia <- ifelse(dd$populacao > 0, round(dd$provaveis / dd$populacao * 1e5, 1), NA)
+      dd$letalidade <- ifelse(dd$provaveis > 0, round(dd$obitos / dd$provaveis * 100, 2), 0)
+      distr[[k]] <- dd[order(-dd$provaveis), ]
+    }
+
+    sexo[[k]] <- contar(pa$sexo, "sexo")
+    classificacao[[k]] <- contar(ifelse(is.na(da$gravidade), da$classificacao, da$gravidade), "classificacao")
+    evolucao[[k]] <- contar(da$evolucao, "evolucao")
+    sorotipo[[k]] <- contar(ifelse(is.na(pa$sorotipo), "Não realizado / sem informação", pa$sorotipo), "sorotipo")
+
+    # Série mensal pelo mês de início dos sintomas (ou notificação, se ausente)
+    dt_ref <- ifelse(is.na(da$dt_sin_pri) | !da$ref_sintomas, da$dt_notific, da$dt_sin_pri)
+    mes <- as.integer(format(as.Date(dt_ref, origin = "1970-01-01"), "%m"))
+    mm <- data.frame(mes = 1:12)
+    mm$provaveis   <- as.integer(table(factor(mes[da$provavel], levels = 1:12)))
+    mm$confirmados <- as.integer(table(factor(mes[da$classificacao == "Confirmado"], levels = 1:12)))
+    mm$obitos      <- as.integer(table(factor(mes[da$obito_dengue], levels = 1:12)))
+    mensal[[k]] <- mm
+
+    # Unidades notificadoras (todas as notificações do ano de notificação, inclusive não residentes)
+    du <- base[base$nu_ano %in% a, ]
+    if (nrow(du) > 0 && mean(!is.na(du$unidade)) > 0.5) {
+      u <- du[!is.na(du$unidade), ]
+      t <- aggregate(list(total = rep(1L, nrow(u))), list(unidade = u$unidade, cnes = u$cnes), sum)
+    } else if (!is.null(notif_estab) && any(notif_estab$ano == a)) {
+      ne <- notif_estab[notif_estab$ano == a, ]
+      t <- aggregate(list(total = ne$total), list(cnes = ne$cnes), sum)
+      nm <- ne[order(-ne$total), ]; nm <- nm[!duplicated(nm$cnes), ]
+      t$unidade <- nm$nome_raw[match(t$cnes, nm$cnes)]
+    } else t <- data.frame(unidade = character(0), cnes = character(0), total = integer(0))
+    t <- t[order(-t$total), c("unidade", "cnes", "total")]
+    unidades[[k]] <- t
     nao_mapeados[[k]] <- list(notificados = sum(is.na(da$bairro)), provaveis = sum(is.na(pa$bairro)))
   }
 
@@ -174,6 +218,13 @@ gerar_indicadores <- function(base, pop_tab, bairros_oficiais, cfg, data_extraca
     canal_endemico = canal,
     bairros = bairros,
     bairros_nao_mapeados = nao_mapeados,
+    distritos = distr,
+    sexo = sexo,
+    classificacao = classificacao,
+    evolucao = evolucao,
+    sorotipo = sorotipo,
+    mensal = mensal,
+    unidades = unidades,
     piramide = piramide,
     raca_cor = raca,
     criterio = criterio,

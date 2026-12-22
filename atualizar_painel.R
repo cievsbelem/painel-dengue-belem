@@ -141,7 +141,9 @@ partes <- list.files(CONFIG$pasta_base, pattern = "^ano_[0-9]{4}\\.rds$", full.n
 base <- do.call(rbind, lapply(partes, readRDS))
 data_extracao <- max(base$dt_notific[base$nu_ano == max(base$nu_ano, na.rm = TRUE)], na.rm = TRUE)
 
-ind <- gerar_indicadores(base, pop_tab, bairros_oficiais, CONFIG, data_extracao)
+distritos <- carregar_distritos("distritos_belem.geojson")
+notif_estab <- if (file.exists("notificacoes_estabelecimentos.rds")) readRDS("notificacoes_estabelecimentos.rds") else NULL
+ind <- gerar_indicadores(base, pop_tab, bairros_oficiais, CONFIG, data_extracao, distritos, notif_estab)
 ano_vig <- ind$meta$ano_vigente
 if (!any(pop_tab$ano == ano_vig)) alertar(sprintf("Populacao de %d nao cadastrada em %s.", ano_vig, CONFIG$arquivo_populacao))
 if (grepl("provisorio", tolower(ind$meta$fonte_populacao %||% ""))) alertar("Populacao usada ainda e provisoria (Censo 2022). Atualize config/populacao_belem.csv com a estimativa oficial.")

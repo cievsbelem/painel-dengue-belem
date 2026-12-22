@@ -41,6 +41,7 @@
   <!-- Leaflet CSS & JS para o Mapa -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
 
   <!-- Plotly.js para gráficos interativos idênticos ao R Shiny -->
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
@@ -245,6 +246,22 @@
         border-bottom: 1px solid var(--border-color);
       }
     }
+
+    .kpi-card.kpi-dark { border-left-color: #0F172A; }
+    .rotulo-controle { font-size: 0.7rem; font-weight: 700; color: #0000A1; text-transform: uppercase; letter-spacing: 0.4px; display:block; text-align:center; margin-bottom:3px; }
+    .tabela-dados { font-size: 0.78rem; }
+    .tabela-dados th { white-space: nowrap; font-size: 0.72rem; }
+    .titulo-impressao, .titulo-aba-impressao { display: none; }
+    #lista-anos label { font-size: 0.8rem; }
+    @media print {
+      .sidebar-controls, .nav-tabs-official, footer, .top-navbar-official .badge, button, .modebar { display: none !important; }
+      .layout-wrapper { display: block; }
+      .main-viewport { padding: 0; }
+      .titulo-impressao, .titulo-aba-impressao { display: block; }
+      .tab-pane { display: block !important; opacity: 1 !important; page-break-after: always; }
+      .table-scrollable { max-height: none !important; overflow: visible !important; }
+      .dashboard-card, .kpi-card { break-inside: avoid; box-shadow: none; }
+    }
   </style>
 </head>
 <body>
@@ -269,23 +286,41 @@
 
   <!-- Layout Wrapper: Sidebar + Conteúdo Principal -->
   <div class="layout-wrapper">
-    
-    <!-- Barra Lateral (Sidebar estilo Shiny bslib) -->
+
+    <!-- Barra Lateral (Controles & Filtros) -->
     <aside class="sidebar-controls">
       <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
         <i class="bi bi-sliders text-primary fs-5"></i>
         <h6 class="fw-bold m-0 text-dark">Controles & Filtros</h6>
       </div>
 
-      <!-- Filtro de Ano Epidemiológico -->
+      <!-- Comparação temporal -->
       <div class="mb-3">
-        <label for="select-ano" class="form-label fw-bold small text-muted mb-1">
-          <i class="bi bi-calendar3 me-1"></i> Ano Epidemiológico:
-        </label>
+        <label class="form-label fw-bold small text-muted mb-1"><i class="bi bi-calendar3 me-1"></i> Comparação Temporal:</label>
+        <div class="form-check small">
+          <input class="form-check-input" type="radio" name="modo-ano" id="modo-individual" value="individual" checked>
+          <label class="form-check-label" for="modo-individual">Ano Único (Individual)</label>
+        </div>
+        <div class="form-check small mb-2">
+          <input class="form-check-input" type="radio" name="modo-ano" id="modo-cruzado" value="cruzado">
+          <label class="form-check-label" for="modo-cruzado">Cruzamento / Série Multi-anos</label>
+        </div>
         <select id="select-ano" class="form-select form-select-sm fw-bold border-primary shadow-none">
           <option value="" selected>Carregando...</option>
         </select>
-        <small class="text-muted" style="font-size: 0.7rem;">Altera indicadores, curvas e análises demográficas.</small>
+        <div id="lista-anos" class="border rounded p-2 bg-white" style="display:none; max-height: 210px; overflow-y: auto;"></div>
+        <small class="text-muted d-block mt-1" style="font-size: 0.7rem;">Altera indicadores, gráficos, mapa e tabelas. No modo multi-anos os valores são somados.</small>
+      </div>
+
+      <div class="row g-2 mb-3">
+        <div class="col-6">
+          <label for="max-bairros" class="form-label fw-bold small text-muted mb-1">Top bairros</label>
+          <input type="number" id="max-bairros" class="form-control form-control-sm" value="15" min="5" max="71">
+        </div>
+        <div class="col-6">
+          <label for="max-unidades" class="form-label fw-bold small text-muted mb-1">Top unidades</label>
+          <input type="number" id="max-unidades" class="form-control form-control-sm" value="15" min="5" max="50">
+        </div>
       </div>
 
       <!-- Caixa de Informações da Vigilância -->
@@ -304,7 +339,7 @@
           <span class="fw-bold text-dark" id="meta-data-extracao">--/--/----</span>
         </div>
         <div class="d-flex justify-content-between small text-muted">
-          <span>População (<span id="meta-pop-ano">----</span>):</span>
+          <span id="meta-pop-rotulo">População:</span>
           <span class="fw-bold text-dark" id="meta-populacao">--</span>
         </div>
       </div>
@@ -316,7 +351,8 @@
         <div id="meta-nao-residentes" class="text-muted mt-2" style="font-size: 0.72rem;"></div>
       </div>
 
-      <!-- Caixa de Status Verde -->
+      <button id="btn-imprimir" class="btn btn-danger btn-sm w-100 fw-bold mb-3"><i class="bi bi-printer me-1"></i> Imprimir / Salvar Relatório PDF</button>
+
       <div class="status-badge-box">
         <div class="fw-bold"><i class="bi bi-check-circle-fill me-1"></i> Base Integrada</div>
         <div class="mt-1" style="font-size: 0.72rem; line-height: 1.3;">
@@ -327,8 +363,7 @@
 
     <!-- Área Principal do Dashboard -->
     <main class="main-viewport">
-      
-      <!-- Indicador de Carregamento -->
+
       <div id="loading-spinner" class="text-center py-5">
         <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
           <span class="visually-hidden">Carregando painel...</span>
@@ -337,256 +372,216 @@
         <p class="text-muted small">Processando série histórica da Dengue em Belém</p>
       </div>
 
-      <!-- Conteúdo do Painel (Exibido após carregamento dos dados) -->
       <div id="conteudo-painel" style="display: none;">
-        
-        <!-- Cartões de Indicadores (KPIs / ValueBoxes Oficiais) -->
-        <div class="row g-2 mb-4">
-          <div class="col-6 col-md-4 col-xl">
-            <div class="kpi-card kpi-blue">
-              <span class="kpi-label">Notificados</span>
-              <h3 class="kpi-value" id="kpi-notificados">0</h3>
-              <span class="kpi-subtext">Residentes em Belém</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-xl">
-            <div class="kpi-card kpi-cyan">
-              <span class="kpi-label">Casos Prováveis</span>
-              <h3 class="kpi-value text-info" id="kpi-provaveis">0</h3>
-              <span class="kpi-subtext">Notificados exceto descartados</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-xl">
-            <div class="kpi-card kpi-green">
-              <span class="kpi-label">Confirmados</span>
-              <h3 class="kpi-value text-success" id="kpi-confirmados">0</h3>
-              <span class="kpi-subtext" id="kpi-gravidade">Sinais de alarme: 0 &bull; Graves: 0</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-xl">
-            <div class="kpi-card kpi-gray">
-              <span class="kpi-label">Descartados</span>
-              <h3 class="kpi-value text-muted" id="kpi-descartados">0</h3>
-              <span class="kpi-subtext">Diagnóstico negativo</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-xl">
-            <div class="kpi-card kpi-amber">
-              <span class="kpi-label">Em Investigação</span>
-              <h3 class="kpi-value text-warning" id="kpi-investigacao">0</h3>
-              <span class="kpi-subtext" id="kpi-inconclusivos">Inconclusivos: 0</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-xl">
-            <div class="kpi-card kpi-purple">
-              <span class="kpi-label">Incidência /100k</span>
-              <h3 class="kpi-value text-primary" id="kpi-incidencia">0,0</h3>
-              <span class="kpi-subtext">Casos prováveis / população</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-xl">
-            <div class="kpi-card kpi-red">
-              <span class="kpi-label">Óbitos por Dengue</span>
-              <h3 class="kpi-value text-danger" id="kpi-obitos">0</h3>
-              <span class="kpi-subtext" id="kpi-letalidade">Letalidade: 0,00%</span>
-            </div>
-          </div>
+
+        <div class="titulo-impressao">
+          <h4 class="fw-bold">Painel Epidemiológico da Dengue — Belém/PA</h4>
+          <p class="text-muted small" id="impressao-subtitulo"></p>
         </div>
 
-        <!-- Abas Oficiais estilo Shiny bslib (Visão Geral, Canal Endêmico, Espacial, Sociodemo, Rede) -->
         <ul class="nav nav-tabs nav-tabs-official" id="painelTab" role="tablist">
-          <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="tab-visao-btn" data-bs-toggle="tab" data-bs-target="#tab-visao" type="button" role="tab">
-              <i class="bi bi-bar-chart-fill me-1"></i> Visão Geral & Curva Semanal
-            </button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="tab-canal-btn" data-bs-toggle="tab" data-bs-target="#tab-canal" type="button" role="tab">
-              <i class="bi bi-graph-up-arrow me-1"></i> Canal Endêmico (Diagrama de Controle)
-            </button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="tab-espacial-btn" data-bs-toggle="tab" data-bs-target="#tab-espacial" type="button" role="tab">
-              <i class="bi bi-geo-alt-fill me-1"></i> Análise Espacial (Bairros de Belém)
-            </button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="tab-sociodemo-btn" data-bs-toggle="tab" data-bs-target="#tab-sociodemo" type="button" role="tab">
-              <i class="bi bi-people-fill me-1"></i> Perfil Sociodemográfico
-            </button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="tab-rede-btn" data-bs-toggle="tab" data-bs-target="#tab-rede" type="button" role="tab">
-              <i class="bi bi-hospital me-1"></i> Rede Notificadora & Diagnóstico
-            </button>
-          </li>
+          <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-visao" type="button" role="tab"><i class="bi bi-bar-chart-fill me-1"></i> Visão Geral</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-espacial" type="button" role="tab"><i class="bi bi-geo-alt-fill me-1"></i> Análise Espacial</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-sociodemo" type="button" role="tab"><i class="bi bi-people-fill me-1"></i> Sociodemográfico</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-diagnostico" type="button" role="tab"><i class="bi bi-clipboard2-pulse me-1"></i> Diagnóstico & Desfechos</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-unidades" type="button" role="tab"><i class="bi bi-hospital me-1"></i> Unidades Notificadoras</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-epidemiologica" type="button" role="tab"><i class="bi bi-graph-up-arrow me-1"></i> Análise Epidemiológica</button></li>
         </ul>
 
-        <!-- Conteúdo das Abas -->
         <div class="tab-content" id="painelTabContent">
-          
-          <!-- ABA 1: VISÃO GERAL / CURVA SEMANAL (PLOTLY) -->
+
+          <!-- ABA 1: VISÃO GERAL -->
           <div class="tab-pane fade show active" id="tab-visao" role="tabpanel">
+            <h5 class="titulo-aba-impressao">Visão Geral</h5>
+            <div class="row g-2 mb-2">
+              <div class="col-6 col-md-3"><div class="kpi-card kpi-blue"><span class="kpi-label">Total Notificados</span><h3 class="kpi-value" id="kpi-notificados">0</h3><span class="kpi-subtext">Residentes em Belém</span></div></div>
+              <div class="col-6 col-md-3"><div class="kpi-card kpi-amber"><span class="kpi-label">Casos Prováveis</span><h3 class="kpi-value text-warning" id="kpi-provaveis">0</h3><span class="kpi-subtext">Notificados exceto descartados</span></div></div>
+              <div class="col-6 col-md-3"><div class="kpi-card kpi-red"><span class="kpi-label">Confirmados</span><h3 class="kpi-value text-danger" id="kpi-confirmados">0</h3><span class="kpi-subtext" id="kpi-gravidade">Sinais de alarme: 0 &bull; Graves: 0</span></div></div>
+              <div class="col-6 col-md-3"><div class="kpi-card kpi-cyan"><span class="kpi-label">Inconclusivos</span><h3 class="kpi-value text-info" id="kpi-inconclusivos">0</h3><span class="kpi-subtext" id="kpi-investigacao">Em investigação: 0</span></div></div>
+            </div>
+            <div class="row g-2 mb-4">
+              <div class="col-6 col-md-3"><div class="kpi-card kpi-gray"><span class="kpi-label">Descartados</span><h3 class="kpi-value text-muted" id="kpi-descartados">0</h3><span class="kpi-subtext">Diagnóstico negativo</span></div></div>
+              <div class="col-6 col-md-3"><div class="kpi-card kpi-dark"><span class="kpi-label">Óbitos por Dengue</span><h3 class="kpi-value" id="kpi-obitos">0</h3><span class="kpi-subtext" id="kpi-obitos-inv">Em investigação: 0</span></div></div>
+              <div class="col-6 col-md-3"><div class="kpi-card kpi-amber"><span class="kpi-label">Incidência (por 100 mil hab.)</span><h3 class="kpi-value text-warning" id="kpi-incidencia">0,0</h3><span class="kpi-subtext" id="kpi-incidencia-sub">Casos prováveis / população</span></div></div>
+              <div class="col-6 col-md-3"><div class="kpi-card kpi-red"><span class="kpi-label">Letalidade Geral</span><h3 class="kpi-value text-danger" id="kpi-letalidade">0,00%</h3><span class="kpi-subtext">Óbitos / casos prováveis</span></div></div>
+            </div>
             <div class="dashboard-card">
               <div class="dashboard-card-header">
                 <div>
-                  <h2 class="dashboard-card-title">
-                    <i class="bi bi-bar-chart-line-fill"></i> Curva Epidêmica Semanal (Casos Prováveis e Confirmados)
-                  </h2>
-                  <small class="text-muted">Residentes em Belém, por semana epidemiológica de início dos sintomas. A faixa cinza marca as semanas ainda sujeitas a revisão.</small>
+                  <h2 class="dashboard-card-title"><i class="bi bi-bar-chart-line-fill"></i> Distribuição de casos por Semana Epidemiológica</h2>
+                  <small class="text-muted" id="semanal-subtitulo">Residentes em Belém, por semana epidemiológica de início dos sintomas. A faixa cinza marca as semanas ainda sujeitas a revisão.</small>
                 </div>
-                <span class="badge bg-light text-primary border px-2 py-1 small fw-bold">Plotly Interativo</span>
               </div>
-              <div id="plot-semanal" style="height: 440px; width: 100%;"></div>
+              <div id="plot-semanal" style="height: 450px; width: 100%;"></div>
             </div>
           </div>
 
-          <!-- ABA 2: CANAL ENDÊMICO / DIAGRAMA DE CONTROLE (PLOTLY) -->
-          <div class="tab-pane fade" id="tab-canal" role="tabpanel">
-            <div class="dashboard-card">
-              <div class="dashboard-card-header">
-                <div>
-                  <h2 class="dashboard-card-title text-danger">
-                    <i class="bi bi-graph-up-arrow"></i> Diagrama de Controle (Canal Endêmico Municipal — <span id="canal-ano">----</span>)
-                  </h2>
-                  <small class="text-muted">
-                    <span id="canal-subtitulo">Casos prováveis de residentes por SE de início dos sintomas</span>
-                  </small>
-                </div>
-                <span class="badge bg-warning-subtle text-warning-emphasis border border-warning px-2 py-1 fw-bold">Monitoramento Epidemiológico</span>
-              </div>
-              <div id="plot-canal" style="height: 460px; width: 100%;"></div>
-            </div>
-          </div>
-
-          <!-- ABA 3: ANÁLISE ESPACIAL (LEAFLET + TABELA) -->
+          <!-- ABA 2: ANÁLISE ESPACIAL -->
           <div class="tab-pane fade" id="tab-espacial" role="tabpanel">
+            <h5 class="titulo-aba-impressao">Análise Espacial</h5>
             <div class="row g-3">
-              <div class="col-lg-8">
+              <div class="col-xl-8">
                 <div class="dashboard-card mb-0 h-100">
-                  <div class="dashboard-card-header">
-                    <h2 class="dashboard-card-title">
-                      <i class="bi bi-map-fill"></i> Casos Prováveis por Bairro de Residência (<span id="mapa-ano">----</span>)
-                    </h2>
-                    <span class="badge bg-light text-muted border">Malha Cartográfica Oficial</span>
+                  <div class="dashboard-card-header flex-column align-items-stretch">
+                    <h2 class="dashboard-card-title mb-2"><i class="bi bi-map-fill"></i> Análise Espacial do Território de Belém</h2>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                      <div style="min-width:170px"><label class="rotulo-controle" for="mapa-tipo">Tipo de Mapa</label>
+                        <select id="mapa-tipo" class="form-select form-select-sm"><option value="coropletico">Mapa Coroplético</option><option value="calor">Mapa de Calor</option></select></div>
+                      <div style="min-width:150px"><label class="rotulo-controle" for="mapa-camada">Camada Territorial</label>
+                        <select id="mapa-camada" class="form-select form-select-sm"><option value="bairros">Por Bairro</option><option value="distritos">Por Distrito</option></select></div>
+                      <div style="min-width:190px"><label class="rotulo-controle" for="mapa-metrica">Dados</label>
+                        <select id="mapa-metrica" class="form-select form-select-sm">
+                          <option value="incidencia">Taxa de Incidência</option>
+                          <option value="provaveis">Casos Prováveis</option>
+                          <option value="confirmados">Casos Confirmados</option>
+                          <option value="notificados">Total Notificados</option>
+                        </select></div>
+                    </div>
                   </div>
                   <div id="mapa-belem"></div>
+                  <div class="d-flex justify-content-between small text-muted mt-2 flex-wrap gap-2">
+                    <span id="mapa-rodape"></span>
+                    <span class="fw-semibold text-primary" id="mapa-anos"></span>
+                  </div>
                 </div>
               </div>
-              <div class="col-lg-4">
+              <div class="col-xl-4">
+                <div class="d-flex flex-column gap-2 mb-3">
+                  <div class="kpi-card kpi-red"><span class="kpi-label">Localidade Mais Crítica</span><h3 class="kpi-value fs-6" id="mapa-kpi-top">—</h3></div>
+                  <div class="kpi-card kpi-amber"><span class="kpi-label">Bairros com Notificações</span><h3 class="kpi-value fs-6" id="mapa-kpi-atingidos">—</h3></div>
+                  <div class="kpi-card kpi-blue"><span class="kpi-label">Incidência Média Territorial</span><h3 class="kpi-value fs-6" id="mapa-kpi-media">—</h3></div>
+                </div>
+                <small class="text-muted d-block" id="bairros-nao-mapeados"></small>
+              </div>
+            </div>
+            <div class="row g-3 mt-1">
+              <div class="col-xl-7">
                 <div class="dashboard-card mb-0 h-100">
                   <div class="dashboard-card-header">
-                    <h2 class="dashboard-card-title">
-                      <i class="bi bi-list-ol"></i> Ranking de Bairros
-                    </h2>
-                  </div>
-                  <div class="mb-2">
-                    <input type="text" id="busca-bairro" class="form-control form-control-sm" placeholder="Buscar bairro...">
+                    <h2 class="dashboard-card-title"><i class="bi bi-list-ol"></i> Detalhamento por bairro</h2>
+                    <div class="d-flex gap-2">
+                      <input type="text" id="busca-bairro" class="form-control form-control-sm" placeholder="Buscar bairro..." style="max-width:170px">
+                      <button class="btn btn-sm btn-outline-success" id="dl-bairros"><i class="bi bi-file-earmark-spreadsheet"></i> Baixar Excel</button>
+                    </div>
                   </div>
                   <div class="table-scrollable">
-                    <small class="text-muted d-block mb-1" id="bairros-nao-mapeados"></small>
-                    <table class="table table-sm table-hover align-middle mb-0">
-                      <thead class="table-light sticky-top">
-                        <tr>
-                          <th>#</th>
-                          <th>Bairro</th>
-                          <th class="text-end">Prováveis</th>
-                          <th class="text-end" title="Casos prováveis por 100 mil habitantes (população do bairro, Censo 2022)">Incid./100 mil</th>
-                        </tr>
-                      </thead>
+                    <table class="table table-sm table-striped table-hover align-middle mb-0 tabela-dados">
+                      <thead class="table-light sticky-top"><tr>
+                        <th>Bairro</th><th>Distrito</th><th class="text-end">População</th><th class="text-end">Domicílios</th>
+                        <th class="text-end">Notif.</th><th class="text-end">Prováveis</th><th class="text-end">Conf.</th>
+                        <th class="text-end">Incidência (por 100 mil hab.)</th><th class="text-end">Letalidade</th>
+                      </tr></thead>
                       <tbody id="tbody-bairros"></tbody>
                     </table>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <!-- ABA 4: SOCIODEMOGRÁFICO (PLOTLY PIRÂMIDE + RAÇA/COR) -->
-          <div class="tab-pane fade" id="tab-sociodemo" role="tabpanel">
-            <div class="row g-3">
-              <div class="col-lg-7">
+              <div class="col-xl-5">
                 <div class="dashboard-card mb-0 h-100">
                   <div class="dashboard-card-header">
-                    <h2 class="dashboard-card-title">
-                      <i class="bi bi-people"></i> Casos Prováveis por Faixa Etária e Sexo
-                    </h2>
-                    <span class="badge bg-light text-muted border">Ano selecionado</span>
-                  </div>
-                  <div id="plot-piramide" style="height: 420px; width: 100%;"></div>
-                </div>
-              </div>
-              <div class="col-lg-5">
-                <div class="dashboard-card mb-0 h-100">
-                  <div class="dashboard-card-header">
-                    <h2 class="dashboard-card-title">
-                      <i class="bi bi-pie-chart"></i> Casos Prováveis por Raça/Cor
-                    </h2>
-                  </div>
-                  <div id="plot-raca" style="height: 420px; width: 100%;"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ABA 5: REDE NOTIFICADORA & DIAGNÓSTICO (PLOTLY CRITÉRIO + TABELA CNES) -->
-          <div class="tab-pane fade" id="tab-rede" role="tabpanel">
-            <div class="row g-3">
-              <div class="col-lg-7">
-                <div class="dashboard-card mb-0 h-100">
-                  <div class="dashboard-card-header">
-                    <h2 class="dashboard-card-title">
-                      <i class="bi bi-building"></i> Principais Unidades Notificadoras (<span id="ranking-ano">----</span>)
-                    </h2>
-                    <span class="badge bg-light text-muted border">Hospitais, UPAs e UBS</span>
+                    <h2 class="dashboard-card-title"><i class="bi bi-diagram-3"></i> Distritos Administrativos no Período</h2>
+                    <button class="btn btn-sm btn-outline-success" id="dl-distritos"><i class="bi bi-file-earmark-spreadsheet"></i> Baixar Excel</button>
                   </div>
                   <div class="table-scrollable">
-                    <table class="table table-sm table-hover align-middle mb-0">
-                      <thead class="table-light sticky-top">
-                        <tr>
-                          <th>Posição</th>
-                          <th>Unidade Notificadora</th>
-                          <th class="text-end">Notificações</th>
-                        </tr>
-                      </thead>
+                    <table class="table table-sm table-striped table-hover align-middle mb-0 tabela-dados">
+                      <thead class="table-light sticky-top"><tr>
+                        <th>Distrito</th><th class="text-end">Bairros</th><th class="text-end">População</th><th class="text-end">Domicílios</th>
+                        <th class="text-end">Notif.</th><th class="text-end">Prováveis</th><th class="text-end">Conf.</th>
+                        <th class="text-end">Incidência</th><th class="text-end">Letalidade</th>
+                      </tr></thead>
+                      <tbody id="tbody-distritos"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ABA 3: SOCIODEMOGRÁFICO -->
+          <div class="tab-pane fade" id="tab-sociodemo" role="tabpanel">
+            <h5 class="titulo-aba-impressao">Sociodemográfico</h5>
+            <p class="text-muted small mb-2">Casos prováveis de residentes em Belém no período selecionado.</p>
+            <div class="row g-3">
+              <div class="col-lg-6"><div class="dashboard-card mb-0 h-100"><div class="dashboard-card-header"><h2 class="dashboard-card-title"><i class="bi bi-gender-ambiguous"></i> Distribuição por Sexo</h2></div><div id="plot-sexo" style="height: 400px;"></div></div></div>
+              <div class="col-lg-6"><div class="dashboard-card mb-0 h-100"><div class="dashboard-card-header"><h2 class="dashboard-card-title"><i class="bi bi-pie-chart"></i> Distribuição por Raça/Cor</h2></div><div id="plot-raca" style="height: 400px;"></div></div></div>
+              <div class="col-lg-6"><div class="dashboard-card mb-0 h-100"><div class="dashboard-card-header"><h2 class="dashboard-card-title"><i class="bi bi-people"></i> Faixa etária e sexo</h2></div><div id="plot-piramide" style="height: 400px;"></div></div></div>
+              <div class="col-lg-6"><div class="dashboard-card mb-0 h-100"><div class="dashboard-card-header"><h2 class="dashboard-card-title"><i class="bi bi-house"></i> Casos por bairro</h2></div><div id="plot-bairro" style="height: 400px;"></div></div></div>
+            </div>
+          </div>
+
+          <!-- ABA 4: DIAGNÓSTICO & DESFECHOS -->
+          <div class="tab-pane fade" id="tab-diagnostico" role="tabpanel">
+            <h5 class="titulo-aba-impressao">Diagnóstico & Desfechos</h5>
+            <div class="row g-3">
+              <div class="col-lg-6"><div class="dashboard-card mb-0 h-100"><div class="dashboard-card-header"><h2 class="dashboard-card-title"><i class="bi bi-ui-checks"></i> Classificação Final dos Casos</h2><span class="badge bg-light text-muted border">Todos os notificados</span></div><div id="plot-classificacao" style="height: 420px;"></div></div></div>
+              <div class="col-lg-6"><div class="dashboard-card mb-0 h-100"><div class="dashboard-card-header"><h2 class="dashboard-card-title"><i class="bi bi-heart-pulse"></i> Evolução Clínica / Desfecho</h2><span class="badge bg-light text-muted border">Todos os notificados</span></div><div id="plot-evolucao" style="height: 420px;"></div></div></div>
+              <div class="col-lg-6"><div class="dashboard-card mb-0 h-100"><div class="dashboard-card-header"><h2 class="dashboard-card-title"><i class="bi bi-clipboard2-pulse"></i> Critério de Confirmação / Diagnóstico</h2><span class="badge bg-light text-muted border">Confirmados</span></div><div id="plot-criterio" style="height: 420px;"></div></div></div>
+              <div class="col-lg-6"><div class="dashboard-card mb-0 h-100"><div class="dashboard-card-header"><h2 class="dashboard-card-title"><i class="bi bi-virus"></i> Casos por sorotipo</h2><span class="badge bg-light text-muted border">Casos prováveis</span></div><div id="plot-sorotipo" style="height: 420px;"></div></div></div>
+              <div class="col-lg-6"><div class="dashboard-card mb-0 h-100"><div class="dashboard-card-header"><h2 class="dashboard-card-title"><i class="bi bi-exclamation-octagon"></i> Gravidade dos Casos Confirmados</h2></div><div id="plot-gravidade" style="height: 380px;"></div></div></div>
+            </div>
+          </div>
+
+          <!-- ABA 5: UNIDADES NOTIFICADORAS -->
+          <div class="tab-pane fade" id="tab-unidades" role="tabpanel">
+            <h5 class="titulo-aba-impressao">Unidades Notificadoras</h5>
+            <div class="row g-2 mb-3">
+              <div class="col-6 col-md-3"><div class="kpi-card kpi-blue"><span class="kpi-label">Maior Notificadora (1º Lugar)</span><h3 class="kpi-value fs-6" id="un-kpi-top">—</h3></div></div>
+              <div class="col-6 col-md-3"><div class="kpi-card kpi-green"><span class="kpi-label">Total de Notificações Registradas</span><h3 class="kpi-value" id="un-kpi-total">0</h3></div></div>
+              <div class="col-6 col-md-3"><div class="kpi-card kpi-cyan"><span class="kpi-label">Estabelecimentos Notificadores Ativos</span><h3 class="kpi-value" id="un-kpi-ativas">0</h3></div></div>
+              <div class="col-6 col-md-3"><div class="kpi-card kpi-amber"><span class="kpi-label">Concentração no Top 3</span><h3 class="kpi-value" id="un-kpi-top3">0%</h3></div></div>
+            </div>
+            <div class="row g-3">
+              <div class="col-xl-8">
+                <div class="dashboard-card mb-0 h-100">
+                  <div class="dashboard-card-header"><h2 class="dashboard-card-title"><i class="bi bi-building"></i> Ranking de Estabelecimentos Notificadores (Maior para Menor)</h2></div>
+                  <div id="plot-unidades" style="height: 640px;"></div>
+                  <div class="d-flex justify-content-between small text-muted mt-2">
+                    <span>Todas as notificações registradas pela unidade no SINAN (inclusive de não residentes), por ano de notificação.</span>
+                    <span class="fw-semibold text-primary" id="unidades-anos"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-4">
+                <div class="dashboard-card mb-0 h-100">
+                  <div class="dashboard-card-header">
+                    <h2 class="dashboard-card-title"><i class="bi bi-list-ol"></i> Detalhamento do Ranking</h2>
+                    <button class="btn btn-sm btn-outline-success" id="dl-unidades"><i class="bi bi-file-earmark-spreadsheet"></i> Baixar Excel</button>
+                  </div>
+                  <div class="table-scrollable" style="max-height: 640px;">
+                    <table class="table table-sm table-striped table-hover align-middle mb-0 tabela-dados">
+                      <thead class="table-light sticky-top"><tr><th>Pos.</th><th>Estabelecimento de Saúde</th><th>CNES</th><th class="text-end">Notificações</th><th class="text-end">Participação</th></tr></thead>
                       <tbody id="tbody-unidades"></tbody>
                     </table>
                   </div>
                 </div>
               </div>
-              <div class="col-lg-5">
-                <div class="dashboard-card mb-0 h-100">
-                  <div class="dashboard-card-header">
-                    <h2 class="dashboard-card-title">
-                      <i class="bi bi-clipboard2-pulse"></i> Critério de Confirmação (confirmados)
-                    </h2>
-                  </div>
-                  <div id="plot-criterio" style="height: 420px; width: 100%;"></div>
+            </div>
+          </div>
+
+          <!-- ABA 6: ANÁLISE EPIDEMIOLÓGICA -->
+          <div class="tab-pane fade" id="tab-epidemiologica" role="tabpanel">
+            <h5 class="titulo-aba-impressao">Análise Epidemiológica</h5>
+            <div class="dashboard-card">
+              <div class="dashboard-card-header">
+                <div>
+                  <h2 class="dashboard-card-title text-danger"><i class="bi bi-graph-up-arrow"></i> Diagrama de Controle (Canal Endêmico — Monitoramento <span id="canal-ano">----</span>)</h2>
+                  <small class="text-muted" id="canal-subtitulo">Casos prováveis de residentes por SE de início dos sintomas</small>
                 </div>
+                <span class="badge bg-warning-subtle text-warning-emphasis border border-warning px-2 py-1 fw-bold">Monitoramento Epidemiológico</span>
               </div>
-              <div class="col-lg-6">
-                <div class="dashboard-card mb-0 h-100">
-                  <div class="dashboard-card-header">
-                    <h2 class="dashboard-card-title"><i class="bi bi-heart-pulse"></i> Classificação dos Casos Confirmados</h2>
-                  </div>
-                  <div id="plot-gravidade" style="height: 340px; width: 100%;"></div>
-                </div>
-              </div>
-              <div class="col-lg-6">
-                <div class="dashboard-card mb-0 h-100">
-                  <div class="dashboard-card-header">
-                    <h2 class="dashboard-card-title"><i class="bi bi-check2-square"></i> Qualidade da Vigilância (<span id="qualidade-ano">----</span>)</h2>
-                  </div>
-                  <table class="table table-sm align-middle mb-0"><tbody id="tbody-qualidade"></tbody></table>
-                </div>
-              </div>
+              <div id="plot-canal" style="height: 460px; width: 100%;"></div>
+            </div>
+            <div class="row g-3">
+              <div class="col-lg-6"><div class="dashboard-card mb-0 h-100"><div class="dashboard-card-header"><h2 class="dashboard-card-title"><i class="bi bi-activity"></i> Evolução de Incidência</h2><span class="badge bg-light text-muted border">Mensal</span></div><div id="plot-evol-incidencia" style="height: 420px;"></div></div></div>
+              <div class="col-lg-6"><div class="dashboard-card mb-0 h-100"><div class="dashboard-card-header"><h2 class="dashboard-card-title"><i class="bi bi-heart-pulse"></i> Evolução de Letalidade</h2><span class="badge bg-light text-muted border">Mensal</span></div><div id="plot-evol-letalidade" style="height: 420px;"></div></div></div>
+              <div class="col-lg-6"><div class="dashboard-card mb-0 h-100"><div class="dashboard-card-header"><h2 class="dashboard-card-title"><i class="bi bi-bar-chart-steps"></i> Casos notificados, casos prováveis e confirmados por ano</h2></div><div id="plot-casos-ano" style="height: 420px;"></div></div></div>
+              <div class="col-lg-6"><div class="dashboard-card mb-0 h-100"><div class="dashboard-card-header"><h2 class="dashboard-card-title"><i class="bi bi-clipboard-x"></i> Série histórica de óbitos</h2></div><div id="plot-obitos-ano" style="height: 420px;"></div></div></div>
+              <div class="col-lg-6"><div class="dashboard-card mb-0 h-100"><div class="dashboard-card-header"><h2 class="dashboard-card-title"><i class="bi bi-check2-square"></i> Qualidade da Vigilância (<span id="qualidade-ano">----</span>)</h2></div><table class="table table-sm align-middle mb-0"><tbody id="tbody-qualidade"></tbody></table></div></div>
             </div>
           </div>
 
         </div>
-
       </div>
-
     </main>
   </div>
 
@@ -614,6 +609,6 @@
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="app.js?v=3.0"></script>
+  <script src="app.js?v=4.0"></script>
 </body>
 </html>
