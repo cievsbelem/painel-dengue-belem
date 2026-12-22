@@ -13,14 +13,12 @@ pushViewport(viewport(x = 0.80, y = 0.50, width = 0.38, height = 0.92))
 bb <- st_bbox(bairros)
 asp <- (bb$ymax - bb$ymin) / (bb$xmax - bb$xmin)
 pushViewport(viewport(width = unit(min(1, 1 / asp), "snpc"), height = unit(min(1, asp), "snpc")))
-cores <- colorRampPalette(c("#FDE68A", "#F59E0B", "#EA580C"))(9)
-set.seed(7)
 for (i in seq_len(nrow(bairros))) {
   geom <- st_geometry(bairros)[[i]]
   polys <- if (inherits(geom, "MULTIPOLYGON")) unclass(geom) else list(unclass(geom))
   for (p in polys) {
     xy <- p[[1]]
-    grid.polygon(x = (xy[, 1] - bb$xmin) / (bb$xmax - bb$xmin), y = (xy[, 2] - bb$ymin) / (bb$ymax - bb$ymin), gp = gpar(fill = sample(cores, 1), col = "#0F172A", lwd = 0.8))
+    grid.polygon(x = (xy[, 1] - bb$xmin) / (bb$xmax - bb$xmin), y = (xy[, 2] - bb$ymin) / (bb$ymax - bb$ymin), gp = gpar(fill = "#F59E0B", col = "#0F172A", lwd = 0.8))
   }
 }
 popViewport(2)
