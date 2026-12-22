@@ -75,6 +75,14 @@
       border-bottom: 3px solid #3B82F6;
       padding: 10px 24px;
     }
+    .logo-prefeitura {
+      height: 46px;
+      width: auto;
+      flex-shrink: 0;
+      padding-right: 16px;
+      border-right: 1px solid rgba(255, 255, 255, 0.25);
+      box-sizing: content-box;
+    }
     .header-sub {
       font-size: 0.72rem;
       letter-spacing: 0.5px;
@@ -269,9 +277,7 @@
   <!-- Top Navbar Oficial (Prefeitura / SESMA / CIEVS) -->
   <header class="top-navbar-official d-flex justify-content-between align-items-center">
     <div class="d-flex align-items-center gap-3">
-      <div class="bg-white text-primary rounded p-1 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
-        <i class="bi bi-activity fs-4 text-primary"></i>
-      </div>
+      <img src="img/logo_prefeitura_belem.png" alt="Prefeitura de Belém" class="logo-prefeitura" width="130" height="46">
       <div>
         <p class="header-sub">Prefeitura de Belém &bull; Secretaria Municipal de Saúde &bull; CIEVS</p>
         <h1 class="header-main-title">Painel Epidemiológico da Dengue &bull; Belém / PA</h1>
@@ -279,7 +285,7 @@
     </div>
     <div class="d-none d-md-flex align-items-center gap-2">
       <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill fw-bold">
-        <i class="bi bi-shield-check me-1"></i> Fonte: SINAN &bull; Dados preliminares
+        <i class="bi bi-shield-check me-1"></i> Fonte: SINAN
       </span>
     </div>
   </header>
