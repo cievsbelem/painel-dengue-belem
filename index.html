@@ -8,10 +8,9 @@
   <meta http-equiv="Expires" content="0">
   <title>Painel Epidemiológico da Dengue — Belém / SESMA / CIEVS</title>
 
-  <!-- Favicons & Ícone Mobile (Aedes aegypti) -->
-  <link rel="icon" type="image/png" href="www/favicon.png">
-  <link rel="shortcut icon" href="www/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="www/apple-touch-icon.png">
+  <!-- Favicon: símbolo Rede CIEVS (identidade visual CIEVS Belém) -->
+  <link rel="icon" type="image/png" href="img/favicon_cievs.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon_cievs.png">
 
   <!-- Metatags Open Graph (OG) para Compartilhamento em WhatsApp, Telegram e Redes Sociais -->
   <meta property="og:title" content="Painel Epidemiológico da Dengue — Belém / SESMA / CIEVS">
@@ -272,25 +271,116 @@
       .dashboard-card, .kpi-card { break-inside: avoid; box-shadow: none; }
     }
   </style>
+  <style id="tema-cievs">
+    /* Identidade visual CIEVS Belém (design system "CIEVS Belém") */
+    :root {
+      --azul-cievs: #0A2351; --azul-700: #1F4FA3; --azul-200: #A9C1E8; --azul-50: #EAF1FB;
+      --verde-amazonia: #12855A; --verde-claro: #4FD08F; --laranja-sinal: #F07A2E; --laranja-texto: #C2410C;
+      --papel: #F5F7FA; --superficie: #FFFFFF; --tinta: #13213B; --tinta-2: #4A5872; --linha: #DCE3EC;
+      --nivel-epidemia: #B91C1C;
+      --primary-color: var(--azul-cievs); --primary-dark: var(--azul-cievs); --secondary-color: var(--azul-700);
+      --accent-alert: var(--nivel-epidemia); --accent-warning: var(--laranja-sinal); --accent-success: var(--verde-amazonia);
+      --bg-page: var(--papel); --border-color: var(--linha);
+      --bs-primary: #0A2351; --bs-primary-rgb: 10,35,81; --bs-link-color: #1F4FA3; --bs-link-color-rgb: 31,79,163;
+      --bs-body-font-family: Inter, 'Segoe UI', sans-serif; --bs-body-color: #13213B; --bs-secondary-color: #4A5872;
+    }
+    body { font-family: Inter, 'Segoe UI', sans-serif; color: var(--tinta); background: var(--papel); }
+    h1, h2, h3, h4, h5, h6, .kpi-value, .nav-tabs-official .nav-link, .dashboard-card-title { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; }
+
+    /* Cabeçalho: faixa azul-cievs, CIEVS à esquerda, Prefeitura à direita, faixa institucional 6:3:1 */
+    .top-navbar-official { background: var(--azul-cievs); border-bottom: 0; padding: 12px 28px; }
+    .logo-cievs { height: 50px; width: auto; padding-right: 18px; border-right: 1px solid rgba(255,255,255,.22); box-sizing: content-box; }
+    .top-navbar-official .logo-prefeitura { height: 42px; padding: 0; border: 0; }
+    .header-sub { color: var(--verde-claro); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: .68rem; letter-spacing: 2px; }
+    .header-main-title { font-size: 1.35rem; letter-spacing: -.3px; }
+    .faixa-cievs { display: flex; height: 6px; }
+    .faixa-cievs i { display: block; }
+    .faixa-cievs i:nth-child(1) { flex: 6; background: var(--verde-amazonia); }
+    .faixa-cievs i:nth-child(2) { flex: 3; background: var(--laranja-sinal); }
+    .faixa-cievs i:nth-child(3) { flex: 1; background: var(--azul-700); }
+    .layout-wrapper { min-height: calc(100vh - 80px); }
+
+    /* Barra lateral */
+    .sidebar-controls { border-right-color: var(--linha); }
+    .sidebar-controls h6 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--azul-cievs) !important; }
+    .sidebar-controls .card.bg-light { background: var(--papel) !important; border: 1px solid var(--linha) !important; }
+    .sidebar-controls .card[style*="EFF6FF"] { background: var(--azul-50) !important; border: 1px solid #C9D8F0 !important; }
+    .status-badge-box { background: #E8F5EE; border: 1px solid #BFE3CF; border-left: 1px solid #BFE3CF; color: #0E5C3A; border-radius: 10px; }
+    .form-select:focus, .form-control:focus { border-color: var(--azul-700); box-shadow: 0 0 0 .2rem rgba(31,79,163,.18); }
+    .form-check-input:checked { background-color: var(--azul-cievs); border-color: var(--azul-cievs); }
+    .border-primary { border-color: var(--azul-700) !important; }
+    .text-primary { color: var(--azul-700) !important; }
+    .btn-danger { background: var(--azul-cievs); border-color: var(--azul-cievs); border-radius: 10px; }
+    .btn-danger:hover, .btn-danger:focus { background: var(--azul-700); border-color: var(--azul-700); }
+    .btn-outline-primary { color: var(--azul-700); border-color: var(--azul-700); }
+    .btn-outline-primary:hover { background: var(--azul-700); border-color: var(--azul-700); color: #fff; }
+    .spinner-border.text-primary { color: var(--azul-700) !important; }
+
+    /* Abas */
+    .nav-tabs-official { border-bottom: 2px solid var(--linha); }
+    .nav-tabs-official .nav-link { color: var(--tinta-2); font-weight: 700; border-radius: 10px 10px 0 0; }
+    .nav-tabs-official .nav-link:hover { color: var(--azul-cievs); background: var(--azul-50); }
+    .nav-tabs-official .nav-link.active { background: var(--azul-cievs); border-color: var(--azul-cievs); color: #fff; box-shadow: inset 0 -3px 0 var(--laranja-sinal); }
+
+    /* Cartões de indicador: rótulo com o marcador quadrado laranja, sem borda lateral */
+    .kpi-card, .kpi-card.kpi-blue, .kpi-card.kpi-cyan, .kpi-card.kpi-green, .kpi-card.kpi-amber, .kpi-card.kpi-gray, .kpi-card.kpi-red, .kpi-card.kpi-purple, .kpi-card.kpi-dark {
+      border: 1px solid var(--linha); border-left: 1px solid var(--linha); border-radius: 16px; padding: 14px 16px; box-shadow: none; }
+    .kpi-card:hover { transform: none; box-shadow: 0 2px 10px rgba(10,35,81,.07); }
+    .kpi-label { display: flex; align-items: center; gap: 7px; color: var(--azul-700); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: 1px; font-size: .68rem; }
+    .kpi-label::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--laranja-sinal); }
+    .kpi-value { color: var(--azul-cievs); }
+    .kpi-subtext { color: var(--tinta-2); }
+    .kpi-value.text-warning { color: var(--laranja-texto) !important; }
+    .kpi-value.text-danger, .text-danger { color: var(--nivel-epidemia) !important; }
+    .kpi-value.text-info { color: var(--azul-700) !important; }
+    .kpi-value.text-muted { color: var(--tinta-2) !important; }
+
+    /* Cartões de gráfico e tabelas */
+    .dashboard-card { border-color: var(--linha); border-radius: 16px; box-shadow: none; }
+    .dashboard-card-header { border-bottom-color: var(--linha); }
+    .dashboard-card-title { color: var(--azul-cievs); }
+    .dashboard-card-title i { color: var(--laranja-sinal); }
+    .rotulo-controle { color: var(--azul-700); }
+    .tabela-dados thead th, .table thead.table-dark th, .table thead th { background: var(--azul-cievs) !important; color: #fff !important; border-color: var(--azul-cievs) !important; }
+    .tabela-dados tbody tr:nth-child(even) td { background: var(--papel); }
+    .badge.bg-primary, .bg-primary { background-color: var(--azul-cievs) !important; }
+
+    .selo-cievs { background: var(--azul-50); color: var(--azul-cievs); border: 1px solid #C9D8F0; }
+    .badge.bg-light { background: var(--papel) !important; color: var(--tinta-2) !important; border-color: var(--linha) !important; }
+
+    /* Rodapé */
+    footer.bg-white { background: var(--azul-cievs) !important; border-top: 0 !important; }
+    footer .text-dark { color: #fff !important; }
+    footer .text-muted { color: #C9D4E5 !important; }
+    footer a { color: var(--verde-claro); }
+
+    @media (max-width: 768px) {
+      .top-navbar-official { padding: 10px 14px; }
+      .logo-cievs { height: 38px; padding-right: 10px; }
+      .top-navbar-official .logo-prefeitura { height: 30px; }
+      .header-sub { display: none; }
+      .header-main-title { font-size: 1.05rem; }
+    }
+    @media print {
+      .top-navbar-official, .faixa-cievs { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
   <link rel="stylesheet" href="informe.css?v=4">
 </head>
 <body>
 
-  <!-- Top Navbar Oficial (Prefeitura / SESMA / CIEVS) -->
+  <!-- Cabeçalho na identidade visual do CIEVS Belém -->
   <header class="top-navbar-official d-flex justify-content-between align-items-center">
     <div class="d-flex align-items-center gap-3">
-      <img src="img/logo_prefeitura_belem.png" alt="Prefeitura de Belém" class="logo-prefeitura" width="130" height="46">
-      <div>
-        <p class="header-sub">Prefeitura de Belém &bull; Secretaria Municipal de Saúde &bull; CIEVS</p>
-        <h1 class="header-main-title">Painel Epidemiológico da Dengue &bull; Belém / PA</h1>
+      <img src="img/logo_cievs_belem_branca.png" alt="CIEVS Belém" class="logo-cievs" height="50">
+      <div class="cab-titulos">
+        <p class="header-sub">Painel epidemiológico &bull; Fonte: SINAN</p>
+        <h1 class="header-main-title">Dengue em Belém</h1>
       </div>
     </div>
-    <div class="d-none d-md-flex align-items-center gap-2">
-      <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill fw-bold">
-        <i class="bi bi-shield-check me-1"></i> Fonte: SINAN
-      </span>
-    </div>
+    <img src="img/logo_prefeitura_belem.png" alt="Prefeitura de Belém" class="logo-prefeitura" width="130" height="46">
   </header>
+  <div class="faixa-cievs" aria-hidden="true"><i></i><i></i><i></i></div>
 
   <!-- Layout Wrapper: Sidebar + Conteúdo Principal -->
   <div class="layout-wrapper">
@@ -572,10 +662,10 @@
             <div class="dashboard-card">
               <div class="dashboard-card-header">
                 <div>
-                  <h2 class="dashboard-card-title text-danger"><i class="bi bi-graph-up-arrow"></i> Diagrama de Controle (Canal Endêmico — Monitoramento <span id="canal-ano">----</span>)</h2>
+                  <h2 class="dashboard-card-title"><i class="bi bi-graph-up-arrow"></i> Diagrama de Controle (Canal Endêmico — Monitoramento <span id="canal-ano">----</span>)</h2>
                   <small class="text-muted" id="canal-subtitulo">Casos prováveis de residentes por SE de início dos sintomas</small>
                 </div>
-                <span class="badge bg-warning-subtle text-warning-emphasis border border-warning px-2 py-1 fw-bold">Monitoramento Epidemiológico</span>
+                <span class="badge selo-cievs px-2 py-1 fw-bold">Monitoramento Epidemiológico</span>
               </div>
               <div id="plot-canal" style="height: 460px; width: 100%;"></div>
             </div>
@@ -617,7 +707,7 @@
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="app.js?v=4.1"></script>
+  <script src="app.js?v=5.0"></script>
   <script src="boletim.js?v=3"></script>
   <script src="informe.js?v=4"></script>
 </body>

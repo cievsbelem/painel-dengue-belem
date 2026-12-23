@@ -20,9 +20,10 @@ const PLOTLY_CONFIG = {
   modeBarButtonsToRemove: ['lasso2d', 'select2d'],
   toImageButtonOptions: { format: 'png', filename: 'dengue_belem', height: 600, width: 1000, scale: 2 }
 };
-const FONT_FAMILY = "'Plus Jakarta Sans', sans-serif";
-const PALETA = ['#0000A1', '#3B82F6', '#F59E0B', '#10B981', '#DC2626', '#8B5CF6', '#EC4899', '#94A3B8', '#0EA5E9', '#84CC16'];
-const PALETA_ANOS = ['#0000A1', '#DC2626', '#F59E0B', '#10B981', '#8B5CF6', '#0EA5E9', '#EC4899', '#84CC16', '#64748B', '#B45309', '#14B8A6', '#A855F7', '#1E293B'];
+const FONT_FAMILY = "Inter, 'Segoe UI', sans-serif";
+// Paleta do design system CIEVS Belém
+const PALETA = ['#1F4FA3', '#F07A2E', '#12855A', '#B91C1C', '#A9C1E8', '#F2B705', '#0A2351', '#4FD08F', '#C2410C', '#97A3B6'];
+const PALETA_ANOS = ['#1F4FA3', '#B91C1C', '#F07A2E', '#12855A', '#0A2351', '#F2B705', '#4FD08F', '#A9C1E8', '#4A5872', '#C2410C', '#5F7DB5', '#8A6D1F', '#97A3B6'];
 const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -81,7 +82,7 @@ function layoutBase(extra) {
 function semDados(id, msg) {
   Plotly.react(id, [], layoutBase({
     xaxis: { visible: false }, yaxis: { visible: false },
-    annotations: [{ text: msg || "Sem dados no período.", showarrow: false, font: { size: 14, color: '#94A3B8' }, xref: 'paper', yref: 'paper', x: 0.5, y: 0.5 }]
+    annotations: [{ text: msg || "Sem dados no período.", showarrow: false, font: { size: 14, color: '#97A3B6' }, xref: 'paper', yref: 'paper', x: 0.5, y: 0.5 }]
   }), PLOTLY_CONFIG);
 }
 
@@ -93,7 +94,7 @@ function formasRevisao(ano) {
     shapes: [{ type: 'rect', xref: 'x', yref: 'paper', x0: ini - 0.5, x1: fim + 0.5, y0: 0, y1: 1,
       fillcolor: 'rgba(148,163,184,0.18)', line: { width: 0 }, layer: 'below' }],
     annotations: [{ x: (ini + fim) / 2, y: 1, xref: 'x', yref: 'paper', yanchor: 'bottom', showarrow: false,
-      text: 'Em revisão', font: { size: 10, color: '#64748B' } }]
+      text: 'Em revisão', font: { size: 10, color: '#4A5872' } }]
   };
 }
 
@@ -280,7 +281,7 @@ function renderizarSemanal() {
     });
     Plotly.react('plot-semanal', traces, layoutBase({
       xaxis: { title: 'Semana epidemiológica de início dos sintomas', dtick: 2, showgrid: false },
-      yaxis: { title: 'Casos prováveis', gridcolor: '#F1F5F9', rangemode: 'tozero' },
+      yaxis: { title: 'Casos prováveis', gridcolor: '#EEF2F7', rangemode: 'tozero' },
       legend: { title: { text: '<b>Ano</b>' }, orientation: 'h', y: 1.14 }, hovermode: 'x unified'
     }), PLOTLY_CONFIG);
     return;
@@ -290,15 +291,15 @@ function renderizarSemanal() {
   const x = d.map(s => s.semana);
   const hover = d.map(s => `SE ${s.semana} (início ${s.inicio})`);
   const traces = [
-    { x, y: d.map(s => s.notificados), name: 'Notificados', type: 'bar', marker: { color: '#0000A1' }, customdata: hover, hovertemplate: '%{customdata}<br>Notificados: %{y}<extra></extra>' },
-    { x, y: d.map(s => s.provaveis), name: 'Casos prováveis', type: 'bar', marker: { color: '#F59E0B' }, customdata: hover, hovertemplate: 'Prováveis: %{y}<extra></extra>' },
-    { x, y: d.map(s => s.confirmados), name: 'Confirmados', type: 'bar', marker: { color: '#3B82F6' }, customdata: hover, hovertemplate: 'Confirmados: %{y}<extra></extra>' }
+    { x, y: d.map(s => s.notificados), name: 'Notificados', type: 'bar', marker: { color: '#1F4FA3' }, customdata: hover, hovertemplate: '%{customdata}<br>Notificados: %{y}<extra></extra>' },
+    { x, y: d.map(s => s.provaveis), name: 'Casos prováveis', type: 'bar', marker: { color: '#F07A2E' }, customdata: hover, hovertemplate: 'Prováveis: %{y}<extra></extra>' },
+    { x, y: d.map(s => s.confirmados), name: 'Confirmados', type: 'bar', marker: { color: '#5F7DB5' }, customdata: hover, hovertemplate: 'Confirmados: %{y}<extra></extra>' }
   ];
   const rev = formasRevisao(ano);
   Plotly.react('plot-semanal', traces, layoutBase({
     barmode: 'group', shapes: rev.shapes, annotations: rev.annotations,
     xaxis: { title: 'Semana epidemiológica de início dos sintomas', dtick: 2, showgrid: false },
-    yaxis: { title: 'Nº de casos', gridcolor: '#F1F5F9', rangemode: 'tozero' }, hovermode: 'x unified'
+    yaxis: { title: 'Nº de casos', gridcolor: '#EEF2F7', rangemode: 'tozero' }, hovermode: 'x unified'
   }), PLOTLY_CONFIG);
 }
 
@@ -306,7 +307,7 @@ function renderizarSemanal() {
 // ABA 2 — Análise espacial
 // ---------------------------------------------------------------------------
 const ROTULO_METRICA = { incidencia: "Taxa de Incidência (por 100 mil hab.)", provaveis: "Casos Prováveis", confirmados: "Casos Confirmados", notificados: "Total Notificados" };
-const CORES_ESCALA = ["#FEF3C7", "#FDE68A", "#FBBF24", "#F97316", "#DC2626", "#7F1D1D"];
+const CORES_ESCALA = ["#FDF3D0", "#F9D77E", "#F2B705", "#F07A2E", "#B91C1C", "#6E1212"];
 
 function dadosTerritorio(camada) {
   return camada === "distritos"
@@ -356,7 +357,7 @@ function atualizarMapa() {
   const chaveGeo = f => normalizar(camada === "distritos" ? f.properties.sigla : f.properties.nm_bairro);
   const valor = d => d ? (d[metrica] || 0) : 0;
   const qb = quebras(dados.map(valor));
-  const cor = v => { if (!v) return "#E2E8F0"; let i = 0; while (i < qb.length && v > qb[i]) i++; return CORES_ESCALA[Math.min(i, CORES_ESCALA.length - 1)]; };
+  const cor = v => { if (!v) return "#DCE3EC"; let i = 0; while (i < qb.length && v > qb[i]) i++; return CORES_ESCALA[Math.min(i, CORES_ESCALA.length - 1)]; };
   const casasDec = metrica === "incidencia" ? 1 : 0;
 
   const tooltip = (f, d) => {
@@ -373,12 +374,12 @@ function atualizarMapa() {
   };
 
   if (tipo === "calor" && typeof L.heatLayer === "function") {
-    const contorno = L.geoJson(geo, { style: { color: "#64748B", weight: 0.8, fillColor: "#F1F5F9", fillOpacity: 0.6 },
+    const contorno = L.geoJson(geo, { style: { color: "#4A5872", weight: 0.8, fillColor: "#EEF2F7", fillOpacity: 0.6 },
       onEachFeature: (f, layer) => layer.bindTooltip(tooltip(f, porNome[chaveGeo(f)]), { sticky: true }) });
     const maxV = Math.max(1, ...dados.map(valor));
     const pontos = [];
     contorno.eachLayer(l => { const v = valor(porNome[chaveGeo(l.feature)]); if (v > 0) { const c = l.getBounds().getCenter(); pontos.push([c.lat, c.lng, v / maxV]); } });
-    const calor = L.heatLayer(pontos, { radius: camada === "distritos" ? 45 : 28, blur: 22, maxZoom: 13, max: 1 });
+    const calor = L.heatLayer(pontos, { radius: camada === "distritos" ? 45 : 28, blur: 22, maxZoom: 13, max: 1, gradient: { 0.2: '#A9C1E8', 0.45: '#F2B705', 0.7: '#F07A2E', 1: '#B91C1C' } });
     CAMADA = L.layerGroup([contorno, calor]).addTo(MAPA);
     setTxt("mapa-rodape", `Mapa de calor: intensidade proporcional a ${ROTULO_METRICA[metrica].toLowerCase()} (centro de cada ${camada === "distritos" ? "distrito" : "bairro"}).`);
   } else {
@@ -389,7 +390,7 @@ function atualizarMapa() {
     LEGENDA = L.control({ position: "bottomright" });
     LEGENDA.onAdd = () => {
       const div = L.DomUtil.create("div", "bg-white p-2 rounded shadow-sm small");
-      let html = `<b>${ROTULO_METRICA[metrica]}</b><br><i style="display:inline-block;width:12px;height:12px;background:#E2E8F0;margin-right:4px;"></i>Nenhum`;
+      let html = `<b>${ROTULO_METRICA[metrica]}</b><br><i style="display:inline-block;width:12px;height:12px;background:#DCE3EC;margin-right:4px;"></i>Nenhum`;
       let ant = 0;
       qb.forEach((q, i) => { html += `<br><i style="display:inline-block;width:12px;height:12px;background:${CORES_ESCALA[i]};margin-right:4px;"></i>${fmt(ant, casasDec)} a ${fmt(q, casasDec)}`; ant = q; });
       if (qb.length) html += `<br><i style="display:inline-block;width:12px;height:12px;background:${CORES_ESCALA[Math.min(qb.length, CORES_ESCALA.length - 1)]};margin-right:4px;"></i>acima de ${fmt(ant, casasDec)}`;
@@ -475,7 +476,7 @@ function rosca(id, dados, campo, cores) {
 }
 
 function renderizarSociodemografico() {
-  rosca('plot-sexo', somarContagens('sexo', 'sexo'), 'sexo', ['#EC4899', '#0000A1', '#94A3B8']);
+  rosca('plot-sexo', somarContagens('sexo', 'sexo'), 'sexo', ['#C2410C', '#1F4FA3', '#97A3B6']);
   rosca('plot-raca', somarContagens('raca_cor', 'raca'), 'raca');
 
   // Pirâmide etária
@@ -488,13 +489,13 @@ function renderizarSociodemografico() {
   const max = Math.max(1, ...masc, ...fem) * 1.15;
   const ticks = [-max, -max / 2, 0, max / 2, max].map(Math.round);
   Plotly.react('plot-piramide', [
-    { y: ordem, x: masc.map(v => -v), customdata: masc, name: 'Masculino', type: 'bar', orientation: 'h', marker: { color: '#0000A1' },
+    { y: ordem, x: masc.map(v => -v), customdata: masc, name: 'Masculino', type: 'bar', orientation: 'h', marker: { color: '#1F4FA3' },
       text: masc.map(v => v > 0 ? fmt(v) : ""), textposition: 'auto', hovertemplate: '<b>%{y}</b><br>Homens: %{customdata}<extra></extra>' },
-    { y: ordem, x: fem, customdata: fem, name: 'Feminino', type: 'bar', orientation: 'h', marker: { color: '#EC4899' },
+    { y: ordem, x: fem, customdata: fem, name: 'Feminino', type: 'bar', orientation: 'h', marker: { color: '#C2410C' },
       text: fem.map(v => v > 0 ? fmt(v) : ""), textposition: 'auto', hovertemplate: '<b>%{y}</b><br>Mulheres: %{customdata}<extra></extra>' }
   ], layoutBase({
     barmode: 'overlay', margin: { l: 60, r: 30, t: 30, b: 50 }, legend: { orientation: 'h', x: 0.3, y: 1.12 },
-    xaxis: { title: 'Nº de casos prováveis', range: [-max, max], tickvals: ticks, ticktext: ticks.map(v => fmt(Math.abs(v))), gridcolor: '#F1F5F9' },
+    xaxis: { title: 'Nº de casos prováveis', range: [-max, max], tickvals: ticks, ticktext: ticks.map(v => fmt(Math.abs(v))), gridcolor: '#EEF2F7' },
     yaxis: { title: 'Faixa etária (anos)' }
   }), PLOTLY_CONFIG);
 
@@ -503,25 +504,25 @@ function renderizarSociodemografico() {
   const top = dadosTerritorio("bairros").filter(b => b.provaveis > 0).sort((a, b) => b.provaveis - a.provaveis).slice(0, n).reverse();
   if (!top.length) return semDados('plot-bairro', "Nenhum caso por bairro no período.");
   Plotly.react('plot-bairro', [{ x: top.map(b => b.provaveis), y: top.map(b => b.bairro), type: 'bar', orientation: 'h',
-    marker: { color: '#0000A1' }, hovertemplate: '<b>%{y}</b><br>Casos prováveis: %{x}<extra></extra>' }],
-    layoutBase({ margin: { l: 150, r: 20, t: 20, b: 50 }, yaxis: { automargin: true }, xaxis: { title: 'Nº de casos prováveis', gridcolor: '#F1F5F9' } }), PLOTLY_CONFIG);
+    marker: { color: '#1F4FA3' }, hovertemplate: '<b>%{y}</b><br>Casos prováveis: %{x}<extra></extra>' }],
+    layoutBase({ margin: { l: 150, r: 20, t: 20, b: 50 }, yaxis: { automargin: true }, xaxis: { title: 'Nº de casos prováveis', gridcolor: '#EEF2F7' } }), PLOTLY_CONFIG);
 }
 
 // ---------------------------------------------------------------------------
 // ABA 4 — Diagnóstico & desfechos
 // ---------------------------------------------------------------------------
 function renderizarDiagnostico() {
-  const corClass = { 'Descartado': '#94A3B8', 'Dengue': '#3B82F6', 'Dengue com sinais de alarme': '#F59E0B', 'Dengue grave': '#DC2626', 'Inconclusivo': '#8B5CF6', 'Em investigação': '#10B981' };
+  const corClass = { 'Descartado': '#97A3B6', 'Dengue': '#5F7DB5', 'Dengue com sinais de alarme': '#F07A2E', 'Dengue grave': '#B91C1C', 'Inconclusivo': '#F2B705', 'Em investigação': '#12855A' };
   const cl = somarContagens('classificacao', 'classificacao');
-  rosca('plot-classificacao', cl, 'classificacao', cl.map(c => corClass[c.classificacao] || '#64748B'));
-  const corEvo = { 'Cura': '#10B981', 'Ignorado/em aberto': '#CBD5E1', 'Óbito pelo agravo': '#DC2626', 'Óbito por outras causas': '#0F172A', 'Óbito em investigação': '#F59E0B' };
+  rosca('plot-classificacao', cl, 'classificacao', cl.map(c => corClass[c.classificacao] || '#4A5872'));
+  const corEvo = { 'Cura': '#12855A', 'Ignorado/em aberto': '#C9D4E5', 'Óbito pelo agravo': '#B91C1C', 'Óbito por outras causas': '#0A2351', 'Óbito em investigação': '#F07A2E' };
   const ev = somarContagens('evolucao', 'evolucao');
-  rosca('plot-evolucao', ev, 'evolucao', ev.map(c => corEvo[c.evolucao] || '#64748B'));
-  rosca('plot-criterio', somarContagens('criterio', 'criterio'), 'criterio', ['#3B82F6', '#10B981', '#CBD5E1']);
+  rosca('plot-evolucao', ev, 'evolucao', ev.map(c => corEvo[c.evolucao] || '#4A5872'));
+  rosca('plot-criterio', somarContagens('criterio', 'criterio'), 'criterio', ['#5F7DB5', '#12855A', '#C9D4E5']);
   const so = somarContagens('sorotipo', 'sorotipo');
-  rosca('plot-sorotipo', so, 'sorotipo', so.map(s => s.sorotipo.startsWith('DENV') ? { 'DENV-1': '#0000A1', 'DENV-2': '#DC2626', 'DENV-3': '#F59E0B', 'DENV-4': '#10B981' }[s.sorotipo] : '#CBD5E1'));
+  rosca('plot-sorotipo', so, 'sorotipo', so.map(s => s.sorotipo.startsWith('DENV') ? { 'DENV-1': '#1F4FA3', 'DENV-2': '#B91C1C', 'DENV-3': '#F07A2E', 'DENV-4': '#12855A' }[s.sorotipo] : '#C9D4E5'));
   const gr = somarContagens('gravidade', 'gravidade');
-  rosca('plot-gravidade', gr, 'gravidade', gr.map(g => corClass[g.gravidade] || '#64748B'));
+  rosca('plot-gravidade', gr, 'gravidade', gr.map(g => corClass[g.gravidade] || '#4A5872'));
 }
 
 // ---------------------------------------------------------------------------
@@ -553,12 +554,12 @@ function renderizarUnidades() {
   if (!top.length) semDados('plot-unidades', "Sem registros de estabelecimentos no período.");
   else Plotly.react('plot-unidades', [{
     x: top.map(u => u.total), y: top.map(u => `${u.pos}º - ${u.unidade}`), type: 'bar', orientation: 'h',
-    marker: { color: top.map(u => u.pos === 1 ? '#0000A1' : u.pos === 2 ? '#2563EB' : u.pos === 3 ? '#3B82F6' : '#0284C7'), line: { color: '#0F172A', width: 0.8 } },
+    marker: { color: top.map(u => u.pos === 1 ? '#0A2351' : u.pos === 2 ? '#1F4FA3' : u.pos === 3 ? '#5F7DB5' : '#A9C1E8'), line: { color: '#0A2351', width: 0.6 } },
     text: top.map(u => `${fmt(u.total)} (${fmt(u.pct, 1)}%)`), textposition: 'outside',
     customdata: top.map(u => [u.cnes || 'Não informado', fmt(u.pct, 1)]),
     hovertemplate: '<b>%{y}</b><br>Código CNES: %{customdata[0]}<br>Notificações: <b>%{x}</b><br>Participação: <b>%{customdata[1]}%</b><extra></extra>'
-  }], layoutBase({ margin: { l: 20, r: 80, t: 20, b: 50 }, yaxis: { automargin: true, tickfont: { size: 11, color: '#1E293B' } },
-    xaxis: { title: 'Nº de notificações registradas', rangemode: 'tozero', gridcolor: '#F1F5F9' } }), PLOTLY_CONFIG);
+  }], layoutBase({ margin: { l: 20, r: 80, t: 20, b: 50 }, yaxis: { automargin: true, tickfont: { size: 11, color: '#13213B' } },
+    xaxis: { title: 'Nº de notificações registradas', rangemode: 'tozero', gridcolor: '#EEF2F7' } }), PLOTLY_CONFIG);
 
   const tb = document.getElementById("tbody-unidades");
   tb.innerHTML = "";
@@ -583,17 +584,17 @@ function baixarUnidades() {
 function renderizarCanal() {
   const c = DADOS.canal_endemico || [];
   const x = c.map(s => s.semana);
-  const cores = c.map(s => (s.observado !== null && s.observado > s.limite_sup) ? '#DC2626' : '#2563EB');
+  const cores = c.map(s => (s.observado !== null && s.observado > s.limite_sup) ? '#B91C1C' : '#1F4FA3');
   const rev = formasRevisao(DADOS.meta.ano_vigente);
   Plotly.react('plot-canal', [
     { x, y: c.map(s => s.observado), name: `Prováveis ${DADOS.meta.ano_vigente}`, type: 'bar', marker: { color: cores }, hovertemplate: 'SE %{x}: %{y} casos<extra></extra>' },
-    { x, y: c.map(s => s.limite_sup), name: 'Limite superior (alerta)', type: 'scatter', mode: 'lines', line: { color: '#DC2626', width: 2 }, hovertemplate: 'Limite superior: %{y}<extra></extra>' },
-    { x, y: c.map(s => s.media), name: 'Média histórica', type: 'scatter', mode: 'lines', line: { color: '#1E3A8A', width: 2, dash: 'dash' }, hovertemplate: 'Média: %{y}<extra></extra>' },
-    { x, y: c.map(s => s.limite_inf), name: 'Limite inferior', type: 'scatter', mode: 'lines', line: { color: '#10B981', width: 1.5, dash: 'dot' }, hovertemplate: 'Limite inferior: %{y}<extra></extra>' }
+    { x, y: c.map(s => s.limite_sup), name: 'Limite superior (alerta)', type: 'scatter', mode: 'lines', line: { color: '#B91C1C', width: 2, dash: 'dash' }, hovertemplate: 'Limite superior: %{y}<extra></extra>' },
+    { x, y: c.map(s => s.media), name: 'Média histórica', type: 'scatter', mode: 'lines', line: { color: '#12855A', width: 2.5 }, hovertemplate: 'Média: %{y}<extra></extra>' },
+    { x, y: c.map(s => s.limite_inf), name: 'Limite inferior', type: 'scatter', mode: 'lines', line: { color: '#4FD08F', width: 1.5, dash: 'dot' }, hovertemplate: 'Limite inferior: %{y}<extra></extra>' }
   ], layoutBase({
     shapes: rev.shapes, annotations: rev.annotations, legend: { orientation: 'h', x: 0, y: 1.16 },
     xaxis: { title: `Semana epidemiológica de início dos sintomas (${DADOS.meta.ano_vigente})`, dtick: 2, showgrid: false },
-    yaxis: { title: 'Casos prováveis', gridcolor: '#F1F5F9', rangemode: 'tozero' }, hovermode: 'x unified'
+    yaxis: { title: 'Casos prováveis', gridcolor: '#EEF2F7', rangemode: 'tozero' }, hovermode: 'x unified'
   }), PLOTLY_CONFIG);
 }
 
@@ -610,12 +611,12 @@ function renderizarEvolucaoMensal() {
   });
   if (!pontos.length) { semDados('plot-evol-incidencia'); semDados('plot-evol-letalidade'); return; }
   const eixoX = { title: 'Mês de início dos sintomas', tickangle: -45, type: 'category', nticks: 24 };
-  Plotly.react('plot-evol-incidencia', [{ x: pontos.map(p => p.rot), y: pontos.map(p => p.inc), type: 'bar', marker: { color: '#0000A1' },
+  Plotly.react('plot-evol-incidencia', [{ x: pontos.map(p => p.rot), y: pontos.map(p => p.inc), type: 'bar', marker: { color: '#1F4FA3' },
     customdata: pontos.map(p => p.prov), hovertemplate: '<b>%{x}</b><br>Incidência: %{y} por 100 mil hab.<br>Casos prováveis: %{customdata}<extra></extra>' }],
-    layoutBase({ xaxis: eixoX, yaxis: { title: 'Taxa de incidência (por 100 mil hab.)', gridcolor: '#F1F5F9' }, margin: { l: 60, r: 20, t: 20, b: 80 } }), PLOTLY_CONFIG);
-  Plotly.react('plot-evol-letalidade', [{ x: pontos.map(p => p.rot), y: pontos.map(p => p.let), type: 'bar', marker: { color: '#DC2626' },
+    layoutBase({ xaxis: eixoX, yaxis: { title: 'Taxa de incidência (por 100 mil hab.)', gridcolor: '#EEF2F7' }, margin: { l: 60, r: 20, t: 20, b: 80 } }), PLOTLY_CONFIG);
+  Plotly.react('plot-evol-letalidade', [{ x: pontos.map(p => p.rot), y: pontos.map(p => p.let), type: 'bar', marker: { color: '#B91C1C' },
     customdata: pontos.map(p => [p.ob, p.prov]), hovertemplate: '<b>%{x}</b><br>Letalidade: %{y}%<br>Óbitos: %{customdata[0]}<br>Casos prováveis: %{customdata[1]}<extra></extra>' }],
-    layoutBase({ xaxis: eixoX, yaxis: { title: 'Taxa de letalidade (%)', gridcolor: '#F1F5F9' }, margin: { l: 60, r: 20, t: 20, b: 80 } }), PLOTLY_CONFIG);
+    layoutBase({ xaxis: eixoX, yaxis: { title: 'Taxa de letalidade (%)', gridcolor: '#EEF2F7' }, margin: { l: 60, r: 20, t: 20, b: 80 } }), PLOTLY_CONFIG);
 }
 
 function renderizarSeriesAnuais() {
@@ -623,20 +624,20 @@ function renderizarSeriesAnuais() {
   const anos = (ANOS.length > 1 ? anosOrdenados() : [...DADOS.anos_disponiveis].sort((a, b) => a - b)).map(String);
   const k = a => DADOS.kpis[a] || {};
   Plotly.react('plot-casos-ano', [
-    { x: anos, y: anos.map(a => k(a).confirmados), name: 'Confirmados', type: 'bar', marker: { color: '#DC2626' }, hovertemplate: 'Confirmados: %{y}<extra></extra>' },
-    { x: anos, y: anos.map(a => Math.max(0, (k(a).provaveis || 0) - (k(a).confirmados || 0))), name: 'Prováveis (não conf.)', type: 'bar', marker: { color: '#F59E0B' },
+    { x: anos, y: anos.map(a => k(a).confirmados), name: 'Confirmados', type: 'bar', marker: { color: '#B91C1C' }, hovertemplate: 'Confirmados: %{y}<extra></extra>' },
+    { x: anos, y: anos.map(a => Math.max(0, (k(a).provaveis || 0) - (k(a).confirmados || 0))), name: 'Prováveis (não conf.)', type: 'bar', marker: { color: '#F07A2E' },
       customdata: anos.map(a => fmt(k(a).provaveis)), hovertemplate: 'Prováveis não conf.: %{y}<br><b>Total prováveis: %{customdata}</b><extra></extra>' },
-    { x: anos, y: anos.map(a => k(a).descartados), name: 'Descartados', type: 'bar', marker: { color: '#94A3B8' },
+    { x: anos, y: anos.map(a => k(a).descartados), name: 'Descartados', type: 'bar', marker: { color: '#97A3B6' },
       customdata: anos.map(a => fmt(k(a).notificados)), hovertemplate: 'Descartados: %{y}<br><b>Total notificados: %{customdata}</b><extra></extra>' }
-  ], layoutBase({ barmode: 'stack', xaxis: { title: 'Ano (início dos sintomas)', type: 'category' }, yaxis: { title: 'Nº de casos', gridcolor: '#F1F5F9' },
+  ], layoutBase({ barmode: 'stack', xaxis: { title: 'Ano (início dos sintomas)', type: 'category' }, yaxis: { title: 'Nº de casos', gridcolor: '#EEF2F7' },
     legend: { orientation: 'h', x: 0.05, y: 1.15 }, hovermode: 'x unified' }), PLOTLY_CONFIG);
 
   Plotly.react('plot-obitos-ano', [
-    { x: anos, y: anos.map(a => k(a).obitos), name: 'Óbitos por dengue', type: 'bar', marker: { color: '#0F172A' }, text: anos.map(a => k(a).obitos || ""), textposition: 'outside',
+    { x: anos, y: anos.map(a => k(a).obitos), name: 'Óbitos por dengue', type: 'bar', marker: { color: '#0A2351' }, text: anos.map(a => k(a).obitos || ""), textposition: 'outside',
       hovertemplate: 'Ano %{x}: %{y} óbito(s)<extra></extra>' },
-    { x: anos, y: anos.map(a => k(a).letalidade), name: 'Letalidade (%)', type: 'scatter', mode: 'lines+markers', yaxis: 'y2', line: { color: '#DC2626' },
+    { x: anos, y: anos.map(a => k(a).letalidade), name: 'Letalidade (%)', type: 'scatter', mode: 'lines+markers', yaxis: 'y2', line: { color: '#B91C1C' },
       hovertemplate: 'Letalidade: %{y}%<extra></extra>' }
-  ], layoutBase({ xaxis: { title: 'Ano (início dos sintomas)', type: 'category' }, yaxis: { title: 'Óbitos', gridcolor: '#F1F5F9', rangemode: 'tozero' },
+  ], layoutBase({ xaxis: { title: 'Ano (início dos sintomas)', type: 'category' }, yaxis: { title: 'Óbitos', gridcolor: '#EEF2F7', rangemode: 'tozero' },
     yaxis2: { title: 'Letalidade (%)', overlaying: 'y', side: 'right', rangemode: 'tozero', showgrid: false }, margin: { l: 50, r: 60, t: 30, b: 60 } }), PLOTLY_CONFIG);
 }
 
