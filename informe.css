@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Aba "Informe Semanal" — Design System CIEVS Belém
+   Tokens: azul-cievs #0A2351 · azul-700 #1F4FA3 · azul-50 #EAF1FB
+           verde-amazonia #12855A · verde-50 #E3F4EC · laranja-sinal #F07A2E / texto #C2410C
+           papel #F5F7FA · superficie #FFFFFF · tinta #13213B · tinta-2 #4A5872 · linha #DCE3EC
+   Tipografia: Plus Jakarta Sans (títulos) · Inter (texto)
+   ========================================================================== */
+.inf-barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.inf-barra .inf-dica { color: #4A5872; font-size: 0.85rem; margin-left: auto; }
+.inf-palco { width: 100%; overflow: hidden; }
+.inf-escala { transform-origin: top left; width: 1080px; }
+.inf-palco-bol { width: 100%; overflow-x: auto; background: #EEF2F7; padding: 18px 0; border-radius: 10px; }
+
+#informe-card {
+  width: 1080px; box-sizing: border-box; background: #F5F7FA; color: #13213B;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  border-radius: 20px; overflow: hidden; position: relative;
+}
+#informe-card * { box-sizing: border-box; }
+.inf-cabeca { background: #0A2351; padding: 30px 60px; display: flex; align-items: center; justify-content: space-between; }
+.inf-logo-cievs { height: 78px; }
+.inf-logo-pmb { height: 62px; }
+.inf-faixa { display: flex; height: 8px; }
+.inf-faixa span:nth-child(1) { flex: 6; background: #12855A; }
+.inf-faixa span:nth-child(2) { flex: 3; background: #F07A2E; }
+.inf-faixa span:nth-child(3) { flex: 1; background: #1F4FA3; }
+.inf-corpo { padding: 40px 60px 36px; }
+.inf-sobretitulo { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: 2.6px; text-transform: uppercase; color: #12855A; }
+.inf-titulo { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; font-size: 64px; font-weight: 800; line-height: 1.04; margin: 10px 0 6px; color: #0A2351; letter-spacing: -1.5px; }
+.inf-sub { font-size: 21px; color: #4A5872; margin: 0 0 28px; }
+.inf-linha { display: grid; gap: 16px; margin-bottom: 16px; }
+.inf-l2 { grid-template-columns: 1fr 1fr; }
+.inf-l4 { grid-template-columns: repeat(4, 1fr); }
+.inf-caixa { background: #FFFFFF; border: 1px solid #DCE3EC; border-radius: 16px; padding: 22px 26px; box-shadow: 0 1px 2px rgba(10,35,81,0.06); }
+.inf-rotulo { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; font-size: 13.5px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #1F4FA3; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+.inf-rotulo::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: #F07A2E; flex: none; }
+.inf-status { border: none; }
+.inf-status .inf-rotulo { color: inherit; opacity: 0.85; }
+.inf-status .inf-rotulo::before { background: currentColor; }
+.inf-status-nome { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; font-size: 44px; font-weight: 800; line-height: 1.05; }
+.inf-status-txt { font-size: 18px; margin-top: 10px; line-height: 1.4; }
+.inf-grande { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; font-size: 66px; font-weight: 800; line-height: 1; color: #0A2351; }
+.inf-nota { font-size: 17px; color: #4A5872; margin-top: 10px; line-height: 1.4; }
+.inf-nota b { color: #13213B; }
+.inf-kpi { padding: 18px 20px; }
+.inf-kpi .inf-rotulo { font-size: 11.5px; letter-spacing: 1.4px; margin-bottom: 6px; }
+.inf-kpi .inf-rotulo::before { width: 8px; height: 8px; }
+.inf-kpi-num { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; font-size: 40px; font-weight: 800; line-height: 1.05; color: #0A2351; }
+.inf-cor-alerta { color: #C2410C !important; }
+.inf-cor-obito { color: #B91C1C !important; }
+.inf-kpi-det { font-size: 14px; color: #4A5872; margin-top: 4px; }
+.inf-lista { list-style: none; padding: 0; margin: 0; }
+.inf-lista li { position: relative; padding-left: 32px; font-size: 19.5px; line-height: 1.42; margin: 0 0 11px; color: #13213B; font-weight: 500; }
+.inf-lista li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 13px; height: 13px; border-radius: 50%; background: #1F4FA3; }
+.inf-lista li.inf-alerta::before { background: #F07A2E; }
+.inf-lista li.inf-bom::before { background: #12855A; }
+.inf-lista li.inf-neutro::before { background: #1F4FA3; }
+.inf-grafico { display: flex; align-items: flex-end; gap: 6px; height: 170px; padding-top: 22px; }
+.inf-barra-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.inf-barra-val { font-size: 12px; font-weight: 700; color: #13213B; margin-bottom: 3px; }
+.inf-barra-ret { width: 100%; background: #1F4FA3; border-radius: 4px 4px 0 0; min-height: 2px; }
+.inf-barra-ret.inf-rev { background: #A9C1E8; }
+.inf-barra-se { font-size: 12px; color: #4A5872; margin-top: 5px; }
+.inf-legenda { font-size: 13px; color: #4A5872; margin-top: 10px; line-height: 1.4; }
+.inf-bairros { width: 100%; border-collapse: collapse; }
+.inf-bairros td { font-size: 18px; padding: 7px 0; border-bottom: 1px solid #E8EDF3; color: #13213B; }
+.inf-bairros td.inf-num { text-align: right; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; font-weight: 800; white-space: nowrap; color: #0A2351; }
+.inf-bairros td.inf-pos { width: 34px; font-weight: 800; color: #12855A; }
+.inf-bairros small { color: #4A5872; font-size: 14px; }
+.inf-orient li::before { background: #12855A !important; border-radius: 3px; }
+.inf-orient li { font-size: 19px; }
+.inf-contatos { display: flex; gap: 6px 40px; align-items: baseline; flex-wrap: wrap; background: #EAF1FB; border-color: #C9D8F0; }
+.inf-contatos b { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; font-size: 30px; color: #0A2351; font-weight: 800; margin-right: 8px; }
+.inf-contatos span { font-size: 18px; color: #13213B; font-weight: 600; }
+.inf-rodape { background: #0A2351; color: #FFFFFF; padding: 18px 60px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.inf-rodape b { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; font-size: 16px; }
+.inf-rodape span { font-size: 14px; color: #C9D4E5; text-align: right; }
+
+/* Textos editáveis (só na tela; não aparecem na imagem nem no PDF) */
+#inf-escala [data-editavel], #bol-escala [data-editavel] { outline: 2px dashed rgba(31,79,163,0.45); outline-offset: 5px; border-radius: 4px; cursor: text; }
+#inf-escala [data-editavel]:hover, #bol-escala [data-editavel]:hover { outline-color: rgba(31,79,163,0.85); }
+#inf-escala [data-editavel]:focus, #bol-escala [data-editavel]:focus { outline: 2px solid #1F4FA3; background: rgba(234,241,251,0.6); }
+
+/* Acesso: aba pública só leitura; senha libera a edição */
+.inf-acesso { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #F5F7FA; border: 1px solid #DCE3EC; border-radius: 10px; padding: 8px 12px; margin-bottom: 14px; font-size: 0.88rem; color: #4A5872; }
+.inf-acesso form { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.inf-acesso input { max-width: 200px; }
+.inf-senha-erro { color: #B91C1C; font-size: 0.85rem; }
+#tab-informe:not(.inf-editando) .inf-so-edicao { display: none !important; }
+/* O relatório geral do painel não leva o informe/boletim para o público */
+@media print { #tab-informe:not(.inf-editando) { display: none !important; } }
