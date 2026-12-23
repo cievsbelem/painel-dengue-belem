@@ -167,7 +167,7 @@
     </div></div>
 
     <div class="inf-caixa inf-contatos">
-      <div class="inf-rotulo" style="width:100%;margin-bottom:0">Contatos de emergência</div>
+      <div class="inf-rotulo" style="width:100%;margin-bottom:0">Contatos importantes</div>
       <div class="inf-contato">${ICONE_AMBULANCIA}<b>192</b><span>SAMU</span></div>
       <div class="inf-contato">${ICONE_MOSQUITO}<b>(91) 98402-0894</b><span>Disk Endemias</span></div>
     </div>
