@@ -86,6 +86,10 @@
     return { m, ano, se, seFechada, revIni, revFim, k, serie, zona, bairros, destaques: d };
   }
 
+  // Ícones dos contatos (SVG embutido, para sair também na imagem e no PDF)
+  const ICONE_AMBULANCIA = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" width="64" height="48" aria-hidden="true"><rect x="18" y="3" width="10" height="6" rx="2" fill="#F07A2E"/><path d="M5 9h35v29H5a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z" fill="#FFFFFF" stroke="#0A2351" stroke-width="2.5"/><path d="M40 16h10l10 11v11H40z" fill="#FFFFFF" stroke="#0A2351" stroke-width="2.5" stroke-linejoin="round"/><path d="M44 20h5l6 7H44z" fill="#9DB3D9"/><rect x="3.2" y="31" width="55.6" height="3.6" fill="#F07A2E"/><path d="M18.5 13h5v4.5H28v5h-4.5V27h-5v-4.5H14v-5h4.5z" fill="#B91C1C"/><circle cx="15" cy="39" r="6" fill="#0A2351"/><circle cx="15" cy="39" r="2.4" fill="#FFFFFF"/><circle cx="48" cy="39" r="6" fill="#0A2351"/><circle cx="48" cy="39" r="2.4" fill="#FFFFFF"/></svg>';
+  const ICONE_MOSQUITO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><g fill="none" stroke="#0A2351" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M29 22L17 17L9 5"/><path d="M35 22L47 17L55 5"/><path d="M29 26L14 27L4 37"/><path d="M35 26L50 27L60 37"/><path d="M29 29L18 43L15 60"/><path d="M35 29L46 43L49 60"/><path d="M32 12V2"/><path d="M30.5 13L25 6"/><path d="M33.5 13L39 6"/></g><ellipse cx="21" cy="37" rx="4.8" ry="14" transform="rotate(38 21 37)" fill="#9DB3D9" stroke="#1F4FA3" stroke-width="1.2"/><ellipse cx="43" cy="37" rx="4.8" ry="14" transform="rotate(-38 43 37)" fill="#9DB3D9" stroke="#1F4FA3" stroke-width="1.2"/><ellipse cx="32" cy="43" rx="4.2" ry="14" fill="#0A2351"/><path d="M28.4 37h7.2M28 42h8M28.3 47h7.4M29.4 52h5.2" stroke="#FFFFFF" stroke-width="1.8"/><ellipse cx="32" cy="24" rx="6" ry="7.5" fill="#0A2351"/><path d="M29.5 20v7M34.5 20v7" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/><circle cx="32" cy="14" r="4" fill="#0A2351"/></svg>';
+
   // ---------------------------------------------------------------- montagem
   function montar(D) {
     const r = calcular(D);
@@ -164,8 +168,8 @@
 
     <div class="inf-caixa inf-contatos">
       <div class="inf-rotulo" style="width:100%;margin-bottom:0">Contatos de emergência</div>
-      <div><b>192</b><span>SAMU</span></div>
-      <div><b>136</b><span>Disque Saúde</span></div>
+      <div class="inf-contato">${ICONE_AMBULANCIA}<b>192</b><span>SAMU</span></div>
+      <div class="inf-contato">${ICONE_MOSQUITO}<b>(91) 98402-0894</b><span>Disk Endemias</span></div>
     </div>
   </div>
   <div class="inf-rodape">

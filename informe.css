@@ -69,7 +69,9 @@
 .inf-bairros small { color: #4A5872; font-size: 14px; }
 .inf-orient li::before { background: #12855A !important; border-radius: 3px; }
 .inf-orient li { font-size: 19px; }
-.inf-contatos { display: flex; gap: 6px 40px; align-items: baseline; flex-wrap: wrap; background: #EAF1FB; border-color: #C9D8F0; }
+.inf-contatos { display: flex; gap: 6px 40px; align-items: center; flex-wrap: wrap; background: #EAF1FB; border-color: #C9D8F0; }
+.inf-contato { display: flex; align-items: center; }
+.inf-contato svg { flex: none; margin-right: 14px; }
 .inf-contatos b { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; font-size: 30px; color: #0A2351; font-weight: 800; margin-right: 8px; }
 .inf-contatos span { font-size: 18px; color: #13213B; font-weight: 600; }
 .inf-rodape { background: #0A2351; color: #FFFFFF; padding: 18px 60px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
