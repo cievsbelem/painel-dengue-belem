@@ -18,7 +18,7 @@
 }
 #informe-card * { box-sizing: border-box; }
 .inf-cabeca { background: #0A2351; padding: 30px 60px; display: flex; align-items: center; justify-content: space-between; }
-.inf-logo-cievs { height: 78px; }
+.inf-logo-cievs { height: 96px; }
 .inf-logo-pmb { height: 62px; }
 .inf-faixa { display: flex; height: 8px; }
 .inf-faixa span:nth-child(1) { flex: 6; background: #12855A; }

@@ -17,7 +17,7 @@ window.BoletimDengue = (function () {
 .bol-doc{width:794px;margin:0 auto;background:#fff;color:#13213B;font-family:'Inter','Segoe UI',Arial,sans-serif;font-size:13.5px;line-height:1.55;box-shadow:0 2px 14px rgba(10,35,81,.12)}
 .bol-doc *{box-sizing:border-box}
 .bol-cab{background:#0A2351;padding:20px 44px;display:flex;align-items:center;justify-content:space-between}
-.bol-cab .bol-logo-cievs{height:56px}
+.bol-cab .bol-logo-cievs{height:68px}
 .bol-cab .bol-logo-pmb{height:46px}
 .bol-faixa{display:flex;height:6px}.bol-faixa span:nth-child(1){flex:6;background:#12855A}.bol-faixa span:nth-child(2){flex:3;background:#F07A2E}.bol-faixa span:nth-child(3){flex:1;background:#1F4FA3}
 .bol-titulo{padding:22px 44px 4px}
